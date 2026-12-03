@@ -5,8 +5,25 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Розвідувальний «Жнець» — Flying Birds Tech</title>
-<meta name="description" content="Ударні та розвідувальні БпЛА «Жнець» від 10″ до 21″ для військових частин, волонтерів і фондів.">
-<link rel="icon" href="assets/img/logo-mark.png">
+<meta name="description" content="Далекобійний розвідувальний «Жнець» з керуванням через Starlink: до 75 км дальності, до 65 хв у повітрі, до 90 км/год.">
+<!-- og -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flying Birds Tech">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Розвідувальний «Жнець» — Flying Birds Tech">
+<meta property="og:description" content="Далекобійний розвідувальний «Жнець» з керуванням через Starlink: до 75 км дальності, до 65 хв у повітрі, до 90 км/год.">
+<meta property="og:url" content="https://shckwrkr.github.io/fbt-homepage-prototype/zhnets-recon.html">
+<meta property="og:image" content="https://shckwrkr.github.io/fbt-homepage-prototype/assets/img/og-recon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Розвідувальний «Жнець» — Flying Birds Tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Розвідувальний «Жнець» — Flying Birds Tech">
+<meta name="twitter:description" content="Далекобійний розвідувальний «Жнець» з керуванням через Starlink: до 75 км дальності, до 65 хв у повітрі, до 90 км/год.">
+<meta name="twitter:image" content="https://shckwrkr.github.io/fbt-homepage-prototype/assets/img/og-recon.jpg">
+<!-- /og -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <style>
 /* Fonts: Tektur (Adam Jagosz, OFL), Geist / Geist Mono (Vercel x Basement Studio, OFL) */
 @font-face{font-family:"Geist";font-weight:400;font-display:swap;src:url(assets/fonts/Geist-Regular.woff2) format("woff2")}
@@ -614,6 +631,47 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
 .foot-docs a{color:var(--text-muted);transition:color var(--dur-fast) var(--ease)}
 .foot-docs a:hover{color:var(--phosphor)}
 </style>
+<style id="pv-css">
+.pv{position:relative}
+.pv-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
+.pv-track::-webkit-scrollbar{display:none}
+.pv-card{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;flex:0 0 calc((100% - 48px)/4)}
+.pv-media{position:relative;aspect-ratio:9/16;overflow:hidden;border:1px solid var(--border-subtle);background:var(--surface-1)}
+.pv-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.pv-card.ready video,.pv-media video[poster]{opacity:1}
+.pv-ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;
+  font:500 12px/1.4 var(--font-mono);color:var(--text-muted);padding:0 16px 58px;align-content:end}
+.pv-ph b{font-weight:500;color:var(--phosphor)}
+.pv-card.ready .pv-ph{display:none}
+.pv-play{position:absolute;z-index:2;display:grid;place-items:center;border:1px solid rgba(230,234,229,.2);
+  background:rgba(7,8,7,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--text-primary);cursor:pointer;
+  transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.pv-play{left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px}
+.pv-play:hover{background:var(--green-500);border-color:var(--green-500);color:var(--carbon-950)}
+.pv-play svg{width:20px;height:20px}
+.pv-card.playing .pv-play{opacity:0;pointer-events:none}
+.pv-card.loading .pv-play svg{animation:pv-spin .8s linear infinite}
+@keyframes pv-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.pv-media:hover .pv-play,.pv-card.playing .pv-media:hover .pv-play{opacity:1;pointer-events:auto}
+.pv-tag{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 24px);padding:7px 11px;
+  background:rgba(7,8,7,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(230,234,229,.14);
+  font:500 11px/1.25 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-primary)}
+.pv-card figcaption{color:var(--text-muted)}
+.pv-bar{margin-top:28px;height:1px;background:var(--border-subtle);position:relative}
+.pv-progress{position:absolute;left:0;top:-1px;height:3px;background:var(--green-500);width:25%;
+  transition:width .2s var(--ease),left .2s var(--ease)}
+.pv-nav{position:absolute;right:0;bottom:-18px;display:flex;gap:8px}
+.pv-arrow{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border-subtle);
+  background:var(--surface-1);color:var(--text-secondary);cursor:pointer;
+  transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.pv-arrow:hover:not(:disabled){background:var(--green-500);border-color:var(--green-500);color:var(--carbon-950)}
+.pv-arrow:disabled{opacity:.35;cursor:default}
+.pv-arrow svg{width:17px;height:17px}
+@media (max-width:1100px){.pv-card{flex-basis:calc((100% - 32px)/3)}}
+@media (max-width:860px){.pv-card{flex-basis:calc((100% - 16px)/2)}.pv-nav{display:none}}
+@media (max-width:560px){.pv-card{flex-basis:78%}}
+@media (prefers-reduced-motion:reduce){.pv-track{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <a href="#top" class="skip-link">Перейти до основного вмісту</a>
@@ -622,7 +680,7 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
 <div class="topbar">
   <div class="wrap">
     <span class="tb-ua"><span class="ua-flag" aria-hidden="true"></span><b>Вироблено в Україні</b></span>
-    <span class="tb-right"><a href="mailto:info@flyingbirds.tech">info@flyingbirds.tech</a><a href="tel:+380734193736">+380 73 419 3736</a></span>
+    <span class="tb-right"><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a><a href="tel:+380734193736">+380 73 419 3736</a></span>
   </div>
 </div>
 <header class="site-header">
@@ -738,6 +796,76 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
           <span class="step-n">04</span>
           <h3>Після поставки</h3>
           <p>Технічна підтримка 24/7, консультація з експлуатації, навчання пілотів.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="chapter proof" id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 class="display" id="proof-title">Ефективність, доведена в бою</h2>
+      </div>
+            <div class="pv" data-reveal>
+        <div class="pv-track" role="list">
+        <figure class="pv-card">
+          <div class="pv-media">
+            <video muted loop playsinline preload="none" poster="assets/video/proof-01.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: логістика ворога">
+              <source data-src="assets/video/proof-01.mp4" type="video/mp4">
+            </video>
+            <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
+            <span class="pv-tag">Логістика ворога</span>
+          </div>
+        </figure>
+        <figure class="pv-card">
+          <div class="pv-media">
+            <video muted loop playsinline preload="none" poster="assets/video/proof-02.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: техніка в укритті">
+              <source data-src="assets/video/proof-02.mp4" type="video/mp4">
+            </video>
+            <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
+            <span class="pv-tag">Техніка в укритті</span>
+          </div>
+        </figure>
+        <figure class="pv-card">
+          <div class="pv-media">
+            <video muted loop playsinline preload="none" poster="assets/video/proof-03.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: бронетехніка">
+              <source data-src="assets/video/proof-03.mp4" type="video/mp4">
+            </video>
+            <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
+            <span class="pv-tag">Бронетехніка</span>
+          </div>
+        </figure>
+        <figure class="pv-card">
+          <div class="pv-media">
+            <video muted loop playsinline preload="none" poster="assets/video/proof-04.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: укриття">
+              <source data-src="assets/video/proof-04.mp4" type="video/mp4">
+            </video>
+            <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
+            <span class="pv-tag">Укриття</span>
+          </div>
+        </figure>
+        <figure class="pv-card">
+          <div class="pv-media">
+            <video muted loop playsinline preload="none" poster="assets/video/proof-05.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: бліндаж">
+              <source data-src="assets/video/proof-05.mp4" type="video/mp4">
+            </video>
+            <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
+            <span class="pv-tag">Бліндаж</span>
+          </div>
+        </figure>
+        <figure class="pv-card">
+          <div class="pv-media">
+            <video muted loop playsinline preload="none" poster="assets/video/proof-06.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: засоби зв'язку">
+              <source data-src="assets/video/proof-06.mp4" type="video/mp4">
+            </video>
+            <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
+            <span class="pv-tag">Засоби зв'язку</span>
+          </div>
+        </figure>
+        </div>
+        <div class="pv-bar"><span class="pv-progress"></span></div>
+        <div class="pv-nav">
+          <button class="pv-arrow" type="button" data-dir="-1" aria-label="Попередні відео"><i data-lucide="chevron-left"></i></button>
+          <button class="pv-arrow" type="button" data-dir="1" aria-label="Наступні відео"><i data-lucide="chevron-right"></i></button>
         </div>
       </div>
     </div>
@@ -1050,6 +1178,46 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
       setStep(cur>=0?cur:0);
     });
   }
+})();
+</script>
+<script id="pv-js">
+(function(){
+  var pv=document.querySelector('.pv'); if(!pv) return;
+  var track=pv.querySelector('.pv-track'), prog=pv.querySelector('.pv-progress'),
+      arrows=pv.querySelectorAll('.pv-arrow'), cards=[].slice.call(pv.querySelectorAll('.pv-card'));
+
+  function step(){ var c=cards[0]; return c?c.getBoundingClientRect().width+16:300; }
+  function sync(){
+    var max=track.scrollWidth-track.clientWidth;
+    var vis=Math.min(1,track.clientWidth/track.scrollWidth);
+    var p=max>1?track.scrollLeft/max:0;
+    prog.style.width=(vis*100)+'%';
+    prog.style.left=(p*(100-vis*100))+'%';
+    arrows[0].disabled=track.scrollLeft<4;
+    arrows[1].disabled=track.scrollLeft>max-4;
+  }
+  track.addEventListener('scroll',sync,{passive:true});
+  addEventListener('resize',sync); sync();
+  arrows.forEach(function(b){ b.addEventListener('click',function(){
+    track.scrollBy({left:+b.dataset.dir*step()*2,behavior:'smooth'});
+  });});
+
+  cards.forEach(function(card){
+    var v=card.querySelector('video'), play=card.querySelector('.pv-play');
+    function load(){ if(v.dataset.on) return; v.dataset.on='1';
+      card.classList.add('loading');
+      [].slice.call(v.querySelectorAll('source')).forEach(function(s){ if(s.dataset.src){ s.src=s.dataset.src; } });
+      v.load();
+      v.addEventListener('loadeddata',function(){ card.classList.remove('loading'); card.classList.add('ready'); },{once:true});
+      v.addEventListener('error',function(){ card.classList.remove('loading'); },{once:true}); }
+    play.addEventListener('click',function(){
+      load();
+      if(v.paused){ cards.forEach(function(o){ if(o!==card){ var ov=o.querySelector('video'); ov.pause(); o.classList.remove('playing'); } });
+        v.play().then(function(){ card.classList.add('playing'); }).catch(function(){});
+        play.setAttribute('aria-label','Пауза');
+      } else { v.pause(); card.classList.remove('playing'); play.setAttribute('aria-label','Відтворити'); }
+    });
+  });
 })();
 </script>
 <script id="topbar-js">
