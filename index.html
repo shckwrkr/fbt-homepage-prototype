@@ -12,15 +12,15 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Flying Birds Tech — БпЛА «Жнець»">
 <meta property="og:description" content="Ударні та розвідувальні БпЛА «Жнець» від 10″ до 21″ для військових частин, волонтерів і фондів.">
-<meta property="og:url" content="https://shckwrkr.github.io/fbt-homepage-prototype/">
-<meta property="og:image" content="https://shckwrkr.github.io/fbt-homepage-prototype/assets/img/og-home.jpg">
+<meta property="og:url" content="https://www.flyingbirds.tech/">
+<meta property="og:image" content="https://www.flyingbirds.tech/assets/img/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Flying Birds Tech — БпЛА «Жнець»">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Flying Birds Tech — БпЛА «Жнець»">
 <meta name="twitter:description" content="Ударні та розвідувальні БпЛА «Жнець» від 10″ до 21″ для військових частин, волонтерів і фондів.">
-<meta name="twitter:image" content="https://shckwrkr.github.io/fbt-homepage-prototype/assets/img/og-home.jpg">
+<meta name="twitter:image" content="https://www.flyingbirds.tech/assets/img/og-home.jpg">
 <!-- /og -->
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -321,30 +321,13 @@ svg.lucide{width:18px;height:18px;stroke-width:1.5;flex:none}
 .contacts a,.contacts span.v{font:500 16px/1.3 var(--font-mono);color:var(--text-primary);transition:color var(--dur-fast) var(--ease)}
 .contacts a:hover{color:var(--phosphor)}
 .cta-row{align-items:start}
-.cta-info .contacts{margin-top:40px;grid-template-columns:minmax(0,1fr)}
-.cta-info .contacts > div{padding-right:0;flex-direction:row;justify-content:space-between;align-items:baseline;gap:16px}
-.lead-form{position:relative;background:rgba(14,16,14,.82);backdrop-filter:blur(6px);border:1px solid var(--border-strong);padding:32px;clip-path:var(--chamfer-m)}
-.lf-head{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
-.lf-head h3,.lf-done h3{font:600 22px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.05em;margin:0}
-.lf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.lf-wide{grid-column:1/-1}
-.field{display:flex;flex-direction:column;gap:8px}
-.field span{font:500 12px/1 var(--font-mono);color:var(--text-muted);letter-spacing:.02em}
-.field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 14px;background:var(--surface-1);border:1px solid var(--border-subtle);color:var(--text-primary);font:400 15px/1.4 var(--font-body);border-radius:0;transition:border-color var(--dur-fast) var(--ease);appearance:none}
-.field select{background-image:linear-gradient(45deg,transparent 50%,var(--text-muted) 50%),linear-gradient(135deg,var(--text-muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
-.field textarea{resize:vertical}
-.field input::placeholder,.field textarea::placeholder{color:var(--carbon-500,#6b6f6b)}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
-.field input[aria-invalid="true"]{border-color:#E5484D}
-.lf-error{margin:16px 0 0;color:#FF8B8E;font-size:14px}
-.lf-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:24px}
-.lf-foot .label a{color:var(--text-primary)}
-.lf-foot .label a:hover{color:var(--phosphor)}
-.lf-done{position:absolute;inset:0;background:var(--surface-1);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:40px}
-.lf-done[hidden]{display:none}
-.lf-done svg{width:40px;height:40px;color:var(--phosphor)}
-.lf-done p{margin:0;color:var(--text-secondary);max-width:36ch}
-@media (max-width:560px){.lead-form{padding:24px 20px}.lf-grid{grid-template-columns:minmax(0,1fr)}.lf-foot .btn{width:100%}.cta-info .contacts > div{flex-direction:column;gap:6px}}
+.cta-card{position:relative;background:rgba(14,16,14,.82);backdrop-filter:blur(6px);border:1px solid var(--border-strong);padding:32px;clip-path:var(--chamfer-m)}
+.cta-card .contacts{margin-top:0;grid-template-columns:minmax(0,1fr)}
+.cta-card .contacts > div{padding-right:0;flex-direction:row;justify-content:space-between;align-items:baseline;gap:16px}
+.cc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media (max-width:560px){.cta-card{padding:24px 20px}.cta-card .contacts > div{flex-direction:column;gap:6px}.cc-actions .btn{flex:1 1 100%}}
+.lf-head{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.lf-head h3{font:600 22px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.05em;margin:0}
 
 
 .site-footer{background:var(--carbon-950);border-top:1px solid var(--border-subtle);padding:64px 0 40px;color:var(--text-primary)}
@@ -671,7 +654,7 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
       <a href="#contact">Контакти</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-primary btn-s" href="#contact">Залиште запит</a>
+      <a class="btn btn-primary btn-s" href="#contact">Зв'язатися</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Меню"><svg class="menu-ic-open" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="menu-ic-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </div>
@@ -682,7 +665,7 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
   <a href="about.html">Про нас</a>
   <a href="support.html">Підтримка</a>
   <a href="#contact">Контакти</a>
-  <a class="btn btn-primary" href="#contact">Залиште запит</a>
+  <a class="btn btn-primary" href="#contact">Зв'язатися</a>
 </nav>
 
 <main id="top" tabindex="-1">
@@ -698,7 +681,7 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
         </div>
         <div class="hc-side">
           <div data-hero><p class="lead">Дрони для виконання бойових задач на&nbsp;дистанцію до&nbsp;75&nbsp;км.</p><span class="label hc-note">Власне виробництво · підтримка 24/7</span></div>
-          <div class="hero-ctas" data-hero><a class="btn btn-primary" href="#contact">Залиште запит <i data-lucide="arrow-right"></i></a></div>
+          <div class="hero-ctas" data-hero><a class="btn btn-primary" href="#contact">Зв'язатися <i data-lucide="arrow-right"></i></a></div>
         </div>
       </div>
       <div class="hc-grid" data-hero><a class="hc-tile" href="zhnets-10.html"><span class="hc-n label">01</span><span class="hc-img"><img src="assets/img/zh10.webp" alt="Жнець 10 Ascent" fetchpriority="high"></span><span class="hc-kind label">Ударний FPV · 10″</span><b>Жнець 10</b><div class="hc-foot"><span class="hc-spec">50 км · 40 хв</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="zhnets-15.html"><span class="hc-n label">02</span><span class="hc-img"><img src="assets/img/zh15.webp" alt="Жнець 15 Ascent" fetchpriority="high"></span><span class="hc-kind label">Ударний FPV · 15″</span><b>Жнець 15</b><div class="hc-foot"><span class="hc-spec">50 км · до 5 кг</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="zhnets-21-sk.html"><span class="hc-n label">03</span><span class="hc-img"><img src="assets/img/zh21sk.webp" alt="Жнець 21 SK" loading="lazy"></span><span class="hc-kind label">Ударна платформа · 21″</span><b>Жнець 21 SK</b><div class="hc-foot"><span class="hc-spec">75 км · Starlink</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="zhnets-recon.html"><span class="hc-n label">04</span><span class="hc-img"><img src="assets/img/zhrecon.webp" alt="Розвідувальний «Жнець»" loading="lazy"></span><span class="hc-kind label">Розвідка · 21″</span><b>Розвідник</b><div class="hc-foot"><span class="hc-spec">75 км · оптика 30x</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="zhnets-21-relay.html"><span class="hc-n label">05</span><span class="hc-img"><img src="assets/img/wireframe.webp" alt="Ретранслятор «Жнець 21»" loading="lazy" class="wire"></span><span class="hc-kind label">Ретранслятор · 21″</span><b>Ретранслятор</b><div class="hc-foot"><span class="hc-spec">75 км · антена HORN</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a></div>
@@ -867,32 +850,19 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
       <div class="cta-row">
         <div class="cta-info" data-reveal>
           <p class="lead" style="margin-top:0">Розкажіть про підрозділ і задачу. Підготуємо комерційну пропозицію та продуктовий лист.</p>
+        </div>
+
+        <div class="cta-card" data-reveal>
+          <div class="lf-head"><h3>Зв'яжіться з нами</h3><span class="label">Відповімо й підготуємо пропозицію</span></div>
           <div class="contacts">
             <div><span class="label">Відділ продажів</span><a href="tel:+380734193736">+380 73 419 3736</a></div>
             <div><span class="label">Пошта</span><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a></div>
           </div>
+          <div class="cc-actions">
+            <a class="btn btn-primary" href="tel:+380734193736">Подзвонити <i data-lucide="phone"></i></a>
+            <a class="btn btn-ghost" href="mailto:flyingbirds.sales@gmail.com">Написати <i data-lucide="mail"></i></a>
+          </div>
         </div>
-
-        <form class="lead-form" id="lead-form" novalidate data-reveal>
-          <div class="lf-head"><h3>Залиште запит</h3><span class="label">Передзвонимо і підготуємо пропозицію</span></div>
-          <div class="lf-grid">
-            <label class="field"><span>Ім'я</span><input name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися" required aria-describedby="lf-error"></label>
-            <label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" placeholder="+380 XX XXX XX XX" required aria-describedby="lf-error"></label>
-            <label class="field lf-wide"><span>Коментар, необов'язково</span><input name="msg" type="text" placeholder="Модель, кількість, підрозділ"></label>
-          </div>
-          <div class="cf-turnstile lf-ts" data-sitekey="1x00000000000000000000AA" data-theme="dark" data-size="flexible"></div>
-          <p class="lf-consent">Відправляючи цю форму, ви підтверджуєте, що ознайомилися та погоджуєтеся з нашою <a href="privacy.html">Політикою конфіденційності</a>.</p>
-          <p class="lf-error" id="lf-error" role="alert" hidden>Вкажіть ім'я та телефон.</p>
-          <div class="lf-foot">
-            <button class="btn btn-primary" type="submit">Надіслати запит <i data-lucide="arrow-right"></i></button>
-            <span class="label">або подзвоніть: <a href="tel:+380734193736">+380 73 419 3736</a></span>
-          </div>
-          <div class="lf-done" id="lf-done" hidden>
-            <i data-lucide="check"></i>
-            <h3>Запит отримано</h3>
-            <p>Менеджер зв'яжеться з вами, щоб уточнити задачу й надіслати пропозицію.</p>
-          </div>
-        </form>
       </div>
     </div>
   </section>
@@ -971,31 +941,6 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
   });
 
 
-  /* Lead form — prototype only, nothing is sent */
-  var lf=document.getElementById('lead-form');
-  if(lf){
-    lf.addEventListener('submit',function(e){
-      e.preventDefault();
-      var ok=true,err=document.getElementById('lf-error'),firstBad=null;
-      ['name','phone'].forEach(function(n){
-        var f=lf.elements[n];var bad=!f.value.trim();
-        f.setAttribute('aria-invalid',bad);
-        if(bad){ok=false;if(!firstBad)firstBad=f;}
-      });
-      err.textContent=ok?'':"Вкажіть ім'я та телефон.";
-      if(ok&&lf.querySelector('.cf-turnstile')){
-        var t=lf.elements['cf-turnstile-response'];
-        if(!t||!t.value){ok=false;err.textContent='Пройдіть перевірку захисту форми.';if(!firstBad)firstBad=lf.querySelector('.cf-turnstile');}
-      }
-      err.hidden=ok;
-      if(!ok){
-        if(firstBad&&firstBad.focus)firstBad.focus();
-      }else{
-        var done=document.getElementById('lf-done');
-        if(done){done.hidden=false;done.setAttribute('tabindex','-1');done.focus();}
-      }
-    });
-  }
 
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1077,6 +1022,5 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
   }
 })();
 </script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
