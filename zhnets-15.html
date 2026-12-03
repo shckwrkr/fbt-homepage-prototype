@@ -514,39 +514,6 @@ svg.lucide{width:18px;height:18px;stroke-width:1.5;flex:none}
 @media (min-width:861px){.step-nav-m{display:none!important}}
 @media (prefers-reduced-motion:reduce){.callout.on::after{animation:none;opacity:.9}.drawing-zoom{transition:none}.step.active{animation:none}}
 </style>
-<style id="mods-css">
-.mods .section-head{margin-bottom:48px}
-.mod{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);padding:40px 0;border-top:1px solid var(--border-subtle)}
-.mod:last-child{border-bottom:1px solid var(--border-subtle)}
-.mod.no-ph{grid-template-columns:minmax(0,1fr)}
-.mod-ph-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mod-ph{all:unset;box-sizing:border-box;position:relative;display:block;cursor:zoom-in;background:#fff;aspect-ratio:4/3;overflow:hidden}
-.mod-ph:first-child{grid-column:1/-1;aspect-ratio:16/9}
-.mod-ph-grid.n2 .mod-ph{grid-column:auto;aspect-ratio:4/5}
-.mod-ph-grid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.mod-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%;mix-blend-mode:multiply;transition:transform .5s var(--ease)}
-.mod-ph:hover{background:#f1f2ef}
-.mod-ph:focus-visible{outline:2px solid var(--phosphor);outline-offset:3px}
-.mod-info{display:flex;flex-direction:column;gap:16px}
-.mod-info .label{color:var(--text-accent)}
-.mod-info h3{font:600 clamp(1.5rem,2.4vw,2rem)/1.15 var(--font-display);text-transform:uppercase;letter-spacing:.05em;margin:0}
-.mod-info p{margin:0;font-size:16px;line-height:1.55;color:var(--text-secondary);max-width:44ch}
-.mod-info .specs li{font-size:14px}
-.mod.no-ph .mod-info{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px clamp(28px,4vw,64px);align-items:start}
-.mod.no-ph .mod-info .specs{grid-column:2;grid-row:1/span 3}
-.lb{max-width:min(1100px,94vw);max-height:92vh;padding:0;border:1px solid var(--carbon-600);background:var(--carbon-900);color:var(--carbon-100)}
-.lb::backdrop{background:rgba(7,8,7,.86)}
-.lb figure{margin:0;display:flex;flex-direction:column}
-.lb .lb-img{background:#fff;display:grid;place-items:center}
-.lb img{display:block;max-width:100%;max-height:calc(92vh - 64px);width:auto;height:auto}
-.lb figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;min-height:64px}
-.lb .lb-cap{font:500 14px/1.3 var(--font-body)}
-.lb .lb-ctl{display:flex;gap:8px}
-.lb button{all:unset;box-sizing:border-box;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--carbon-600);cursor:pointer;color:var(--carbon-100)}
-.lb button:hover{border-color:var(--phosphor);color:var(--phosphor)}
-.lb button:focus-visible{outline:2px solid var(--phosphor);outline-offset:2px}
-@media (max-width:860px){.mod,.mod.no-ph .mod-info{grid-template-columns:minmax(0,1fr)}.mod.no-ph .mod-info .specs{grid-column:auto;grid-row:auto}}
-</style>
 <style>
 .pc{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;background:#05070a}
 .pc::before{display:none}
@@ -755,16 +722,6 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
     </div>
   </section>
 
-  <section class="chapter mods" id="mods" aria-labelledby="mods-title">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <h2 class="display" id="mods-title">Модифікації 13″ і 15″</h2>
-        <p class="lead">Оптоволоконні версії для далеких задач в умовах РЕБ: керування, яке неможливо заглушити.</p>
-      </div>
-      <article class="mod" data-reveal><div class="mod-ph-grid"><button type="button" class="mod-ph" aria-label="Збільшити: Оптоволоконний «Жнець», ракурс спереду"><img src="assets/img/mods/zo-1.webp" alt="Оптоволоконний «Жнець», ракурс спереду" width="647" height="725" loading="lazy" decoding="async"></button><button type="button" class="mod-ph" aria-label="Збільшити: Оптоволоконний «Жнець», камера та котушка"><img src="assets/img/mods/zo-2.webp" alt="Оптоволоконний «Жнець», камера та котушка" width="585" height="725" loading="lazy" decoding="async"></button><button type="button" class="mod-ph" aria-label="Збільшити: Оптоволоконний «Жнець», вигляд збоку"><img src="assets/img/mods/zo-3.webp" alt="Оптоволоконний «Жнець», вигляд збоку" width="574" height="725" loading="lazy" decoding="async"></button><button type="button" class="mod-ph" aria-label="Збільшити: Оптоволоконний «Жнець», вигляд згори"><img src="assets/img/mods/zo-4.webp" alt="Оптоволоконний «Жнець», вигляд згори" width="589" height="725" loading="lazy" decoding="async"></button></div><div class="mod-info"><span class="label">Оптоволокно · 15″</span><h3>Жнець 15О</h3><p>Важка платформа підвищеної потужності: більша тяга та стабільність під важке навантаження на значних дистанціях.</p><ul class="specs"><li><span>Керування</span><span>оптоволокно</span></li><li><span>Котушка</span><span>до 25 км</span></li><li><span>Навантаження</span><span>до 2,5 кг</span></li><li><span>Живлення</span><span>2 АКБ 8S3P</span></li></ul></div></article>
-      <article class="mod no-ph" data-reveal><div class="mod-info"><span class="label">Оптоволокно · 13″</span><h3>Жнець 13О</h3><p>Баланс потужності, стабільності й надійності: універсальна платформа для різних типів навантаження.</p><ul class="specs"><li><span>Керування</span><span>оптоволокно</span></li><li><span>Котушка</span><span>до 20 км</span></li><li><span>Навантаження</span><span>до 1,5 кг</span></li><li><span>Живлення</span><span>2 АКБ 8S3P</span></li></ul></div></article>
-    </div>
-  </section>
 
   <section class="chapter" data-theme="light" id="specs" aria-labelledby="specs-title">
     <div class="wrap specs-grid">
@@ -852,8 +809,6 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
           <div class="contacts">
             <div><span class="label">Відділ продажів</span><a href="tel:+380734193736">+380 73 419 3736</a></div>
             <div><span class="label">Пошта</span><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a></div>
-            <div><span class="label">Технічна підтримка 24/7 · WhatsApp</span><a href="https://wa.me/380635511488?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%9F%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D0%B4%D0%BE%20%D1%82%D0%B5%D1%85%D0%BD%D1%96%D1%87%D0%BD%D0%BE%D1%97%20%D0%BF%D1%96%D0%B4%D1%82%D1%80%D0%B8%D0%BC%D0%BA%D0%B8." target="_blank" rel="noopener">+380 63 551 14 88</a></div>
-            <div><span class="label">Відділ продажів · WhatsApp</span><a href="https://wa.me/380634411488?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D1%96%D0%B7%D0%BD%D0%B0%D1%82%D0%B8%D1%81%D1%8F%20%D0%BF%D1%80%D0%BE%20%D0%B4%D1%80%D0%BE%D0%BD%D0%B8%20%C2%AB%D0%96%D0%BD%D0%B5%D1%86%D1%8C%C2%BB." target="_blank" rel="noopener">+380 63 441 14 88</a></div>
           </div>
         </div>
 
@@ -922,61 +877,7 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
   </div>
 </footer>
 
-<!-- WhatsApp widget: native popover (light dismiss + Esc, no JS) -->
-<div class="wa" id="wa">
-  <div class="wa-panel" id="wa-panel" popover="auto">
-    <div class="wa-head"><b>Напишіть нам</b></div>
-    <a class="wa-item" href="https://wa.me/380635511488?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%9F%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D0%B4%D0%BE%20%D1%82%D0%B5%D1%85%D0%BD%D1%96%D1%87%D0%BD%D0%BE%D1%97%20%D0%BF%D1%96%D0%B4%D1%82%D1%80%D0%B8%D0%BC%D0%BA%D0%B8." target="_blank" rel="noopener"><i data-lucide="headset"></i><span><b>Технічна підтримка<span class="wa-247">24/7</span></b><span class="label">+380 63 551 14 88</span></span><i data-lucide="arrow-up-right"></i></a>
-    <a class="wa-item" href="https://wa.me/380634411488?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D1%96%D0%B7%D0%BD%D0%B0%D1%82%D0%B8%D1%81%D1%8F%20%D0%BF%D1%80%D0%BE%20%D0%B4%D1%80%D0%BE%D0%BD%D0%B8%20%C2%AB%D0%96%D0%BD%D0%B5%D1%86%D1%8C%C2%BB." target="_blank" rel="noopener"><i data-lucide="handshake"></i><span><b>Відділ продажів</b><span class="label">+380 63 441 14 88</span></span><i data-lucide="arrow-up-right"></i></a>
-  </div>
-  <button class="wa-btn" id="wa-btn" type="button" popovertarget="wa-panel" aria-label="Написати в WhatsApp"><svg class="wa-glyph" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><g transform="translate(7 7) scale(.42)" stroke-width="4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></svg><svg class="wa-x" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-</div>
-<style>
-.wa{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:var(--font-body)}
-.wa-btn{display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;cursor:pointer;background:var(--green-500);color:var(--carbon-950);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:background-color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}.wa-btn:active{transform:scale(.94)}.wa-btn .wa-glyph{width:28px;height:28px}.wa-x{display:none}.wa:has(.wa-panel:popover-open) .wa-btn .wa-glyph{display:none}.wa:has(.wa-panel:popover-open) .wa-x{display:block}
-.wa-btn:hover{background:var(--green-400)}
-.wa-btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
-.wa-panel{position:fixed;inset:auto 20px 88px auto;margin:0;padding:0;width:min(320px,calc(100vw - 40px));background:var(--carbon-900);border:1px solid var(--carbon-600);color:var(--carbon-100);box-shadow:0 16px 40px rgba(0,0,0,.45)}
-.wa-head{display:flex;flex-direction:column;gap:6px;padding:16px 20px;border-bottom:1px solid var(--carbon-700)}
-.wa-head b{font:600 16px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.05em}
-.wa-item{display:grid;grid-template-columns:24px minmax(0,1fr) 18px;gap:14px;align-items:center;padding:16px 20px;color:var(--carbon-100);text-decoration:none;border-bottom:1px solid var(--carbon-700);transition:background-color var(--dur-fast) var(--ease)}
-.wa-item:last-child{border-bottom:0}
-.wa-item:hover{background:var(--carbon-850)}
-.wa-item:hover b{color:var(--phosphor)}
-.wa-item > span{display:flex;flex-direction:column;gap:4px}
-.wa-item b{font:500 15px/1.3 var(--font-body)}
-.wa-247{display:inline-block;margin-left:8px;padding:3px 6px;border:1px solid var(--green-600);color:var(--green-400);font:500 11px/1 var(--font-mono);letter-spacing:.02em;vertical-align:2px}
-.wa-item svg{color:var(--green-400)}
-.wa-item svg:last-child{color:var(--carbon-400);width:18px;height:18px}
-@media (max-width:560px){.wa{right:16px;bottom:16px}.wa-panel{inset:auto 16px 78px auto}.wa-btn{width:52px;height:52px}.wa-btn .wa-glyph{width:26px;height:26px}}
-@media print{.wa{display:none}}
-</style>
 
-<dialog class="lb" id="lb" closedby="any" aria-label="Фото">
-  <figure>
-    <div class="lb-img"><img id="lb-img" src="data:," alt=""></div>
-    <figcaption><span class="lb-cap" id="lb-cap"></span>
-      <span class="lb-ctl">
-        <button type="button" id="lb-prev" aria-label="Попереднє фото"><i data-lucide="arrow-left"></i></button>
-        <button type="button" id="lb-next" aria-label="Наступне фото"><i data-lucide="arrow-right"></i></button>
-        <form method="dialog" style="display:contents"><button aria-label="Закрити"><i data-lucide="x"></i></button></form>
-      </span>
-    </figcaption>
-  </figure>
-</dialog>
-<script>
-(function(){
-  var lb=document.getElementById('lb'), img=document.getElementById('lb-img'), cap=document.getElementById('lb-cap');
-  var items=[].slice.call(document.querySelectorAll('.mod-ph')), cur=0;
-  function show(i){cur=(i+items.length)%items.length;var b=items[cur],t=b.querySelector('img');img.src=t.src;img.alt=t.alt;img.width=t.width;img.height=t.height;cap.textContent=t.alt}
-  items.forEach(function(b,i){b.addEventListener('click',function(){show(i);lb.showModal()})});
-  document.getElementById('lb-prev').addEventListener('click',function(){show(cur-1)});
-  document.getElementById('lb-next').addEventListener('click',function(){show(cur+1)});
-  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
-  // light dismiss fallback where closedby="any" is not supported
-  if(!('closedBy' in HTMLDialogElement.prototype))lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
-})();
-</script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
