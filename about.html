@@ -757,11 +757,6 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
     gsap.from(el,{y:24,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%',once:true}});
   });
 
-  /* Image scale & fade: 0.8 -> 1 on enter, fade to 0.2 on exit */
-  gsap.utils.toArray('[data-scalefade]').forEach(function(el){
-    gsap.fromTo(el,{scale:.8},{scale:1,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'center 60%',scrub:true}});
-    gsap.fromTo(el,{opacity:1},{opacity:.2,ease:'none',immediateRender:false,scrollTrigger:{trigger:el,start:'center 30%',end:'bottom top',scrub:true}});
-  });
 
 })();
 </script>
