@@ -462,7 +462,7 @@ svg.lucide{width:18px;height:18px;stroke-width:1.5;flex:none}
   .hc-head{margin-bottom:22px}.hc-side{flex-direction:column;align-items:stretch;gap:16px;margin-top:14px}
   .hc-title{font-size:clamp(2.6rem,12.5vw,4rem)!important;white-space:normal}
   .hc .hero-ctas{margin-top:16px}
-  .hc-grid{grid-template-columns:repeat(5,72vw);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter,20px) * -1);padding-inline:var(--gutter,20px);scroll-padding-inline:var(--gutter,20px);scrollbar-width:none}
+  .hc-grid{grid-template-columns:repeat(5,72vw);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter,20px) * -1);padding-inline:var(--gutter,20px);scroll-padding-inline:var(--gutter,20px);scrollbar-width:none;overscroll-behavior-x:contain}
   .hc-grid::-webkit-scrollbar{display:none}
   .hc-tile{scroll-snap-align:start;min-height:300px}
 }
@@ -949,10 +949,9 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
   gsap.registerPlugin(ScrollTrigger);
 
   /* Hero entrance — one load animation */
-  gsap.from('.hero-media img',{opacity:0,duration:1.2,ease:'power2.out'});
-  gsap.from('.hero [data-hero]',{yPercent:30,opacity:0,duration:.9,ease:'power3.out',stagger:.08,delay:.1});
-
-  /* Hero exit — image darkens as it leaves */
+  /* The card row scrolls sideways on phones: animate the cards, not the row, and drop the transform afterwards (iOS Safari leaves black patches otherwise) */
+  gsap.from('.hero [data-hero]:not(.hc-grid)',{yPercent:30,opacity:0,duration:.9,ease:'power3.out',stagger:.08,delay:.1,clearProps:'transform,opacity'});
+  gsap.from('.hc-grid .hc-tile',{y:24,opacity:0,duration:.8,ease:'power3.out',stagger:.06,delay:.35,clearProps:'transform,opacity'});
 
   /* Section reveals */
   gsap.utils.toArray('[data-reveal]').forEach(function(el){
