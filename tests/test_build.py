@@ -8,6 +8,8 @@ import build  # noqa: E402
 GOLDEN = os.path.join(HERE, "golden", "uk")
 # Явные, проверенные глазами выравнивания: (было в снимке, стало в сборке). Вид страницы не меняют.
 NORMALIZE = [
+    # лишняя пустая строка между секциями на части страниц моделей
+    ('\n\n\n  <section class="chapter" data-theme="light" id="specs"', '\n\n  <section class="chapter" data-theme="light" id="specs"'),
     ('/* обкладинка: коса в полі + зграя */', '/* cover: scythe in the field + flock */'),
     ('/* сцени */', '/* scenes */'),
     ('// лінії: найближчий сусід, один раз', '// lines: nearest neighbour, once'),
@@ -73,6 +75,26 @@ class TestChecks(unittest.TestCase):
         html = '<a href="https://x.y/z">x</a><a href="mailto:a@b.c">m</a><img src="assets/img/favicon-32.png">'
         self.assertEqual(build.check_links(d, "a.html", html), [])
         shutil.rmtree(d)
+
+
+class TestTemplates(unittest.TestCase):
+    def test_templates_have_no_cyrillic(self):
+        bad = []
+        base = os.path.join(ROOT, "src", "templates")
+        for d, _, files in os.walk(base):
+            for name in files:
+                path = os.path.join(d, name)
+                for n, line in enumerate(read(path).splitlines(), 1):
+                    if build.CYRILLIC.search(line):
+                        bad.append("%s:%d: %s" % (os.path.relpath(path, base), n, line.strip()[:80]))
+        self.assertEqual(bad, [], "\n" + "\n".join(bad[:40]) + "\n… всего %d" % len(bad))
+
+
+class TestResolve(unittest.TestCase):
+    def test_strings_can_use_context(self):
+        strings = {"a": 'x <a href="{{ home }}p.html">y</a>', "b": ["{{ root }}z", "plain"]}
+        got = build.resolve(strings, {"home": "/en/", "root": "../"})
+        self.assertEqual(got, {"a": 'x <a href="/en/p.html">y</a>', "b": ["../z", "plain"]})
 
 
 if __name__ == "__main__":

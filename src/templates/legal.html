@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block css %}
+<style>{% include "partials/css/base.css" %}</style>
+
+<style>{% include "partials/css/plain.css" %}</style>
+<style id="topbar-css">{% include "partials/css/topbar.css" %}</style>
+<style id="soc-css">{% include "partials/css/soc.css" %}</style>
+<style id="doc-css">{% include "partials/css/doc.css" %}</style>
+<style id="ts-css">{% include "partials/css/ts.css" %}</style>
+<style id="fd-css">{% include "partials/css/fd.css" %}</style>
+{% endblock %}
+{% block main %}
+<main id="top" tabindex="-1">
+  <section class="a-hero" aria-labelledby="a-title">
+    <div class="wrap">
+      <nav class="crumbs label" aria-label="{{ t.crumbs_aria_label }}"><a href="{{ home }}index.html">{{ t.crumbs_a }}</a><span>/</span><span aria-current="page">{{ t.crumbs_span }}</span></nav>
+      <h1 class="display" id="a-title">{{ t.a_hero_display }}</h1>
+      <p class="label doc-upd">{{ t.a_hero_label }}</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-label="{{ t.chapter_aria_label }}">
+    <div class="wrap">
+      <div class="doc" data-reveal>
+{{ body }}      </div>
+    </div>
+  </section>
+
+{% include "partials/contact.html" %}
+
+</main>
+{% endblock %}
+{% block scripts %}
+
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>{% include "partials/js/main-plain.js" %}</script>
+<script id="topbar-js">{% include "partials/js/topbar.js" %}</script>
+{% endblock %}

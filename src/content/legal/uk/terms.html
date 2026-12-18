@@ -1,27 +1,3 @@
-{% extends "base.html" %}
-{% block css %}
-<style>{% include "partials/css/base.css" %}</style>
-
-<style>{% include "partials/css/plain.css" %}</style>
-<style id="topbar-css">{% include "partials/css/topbar.css" %}</style>
-<style id="soc-css">{% include "partials/css/soc.css" %}</style>
-<style id="doc-css">{% include "partials/css/doc.css" %}</style>
-<style id="ts-css">{% include "partials/css/ts.css" %}</style>
-<style id="fd-css">{% include "partials/css/fd.css" %}</style>
-{% endblock %}
-{% block main %}
-<main id="top" tabindex="-1">
-  <section class="a-hero" aria-labelledby="a-title">
-    <div class="wrap">
-      <nav class="crumbs label" aria-label="Навігація"><a href="{{ home }}index.html">Головна</a><span>/</span><span aria-current="page">Умови використання сайту</span></nav>
-      <h1 class="display" id="a-title">Умови використання сайту</h1>
-      <p class="label doc-upd">Оновлено 03.12.2026</p>
-    </div>
-  </section>
-
-  <section class="chapter" aria-label="Текст документа">
-    <div class="wrap">
-      <div class="doc" data-reveal>
       <h2>1. Загальні положення</h2>
       <p>Ці Умови регулюють користування сайтом ТОВ «ФЛАЇНГ БЬОРДС ТЕК» (далі — «Компанія», «ми»). Відкриваючи та використовуючи сайт, ви погоджуєтеся з Умовами. Якщо ви не згодні з будь-яким положенням — припиніть користування сайтом.</p>
 
@@ -50,42 +26,3 @@
 
       <h2>8. Контакти</h2>
       <p>Питання щодо цих Умов надсилайте на <a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter cta" id="contact" aria-labelledby="cta-title">
-    <img class="cta-wire" src="{{ root }}assets/img/wireframe.webp" alt="" loading="lazy">
-    <div class="wrap">
-      <h2 class="display" id="cta-title" data-reveal>Працюймо разом</h2>
-      <div class="cta-row">
-        <div class="cta-info" data-reveal>
-          <p class="lead" style="margin-top:0">Для підрозділів Сил оборони. Розкажіть про задачу — підберемо модель і підготуємо пропозицію.</p>
-        </div>
-
-        <div class="cta-card" data-reveal>
-          <div class="lf-head"><h3>Зв'яжіться з нами</h3><span class="label">Відповімо й підготуємо пропозицію</span></div>
-          <div class="contacts">
-            <div><span class="label">Відділ продажів</span><a href="tel:+380734193736">+380 73 419 3736</a></div>
-            <div><span class="label">Пошта</span><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a></div>
-          </div>
-          <div class="cc-actions">
-            <a class="btn btn-primary" href="tel:+380734193736">Подзвонити <i data-lucide="phone"></i></a>
-            <a class="btn btn-ghost" href="mailto:flyingbirds.sales@gmail.com">Написати <i data-lucide="mail"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-{% endblock %}
-{% block scripts %}
-
-
-<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script>{% include "partials/js/main-plain.js" %}</script>
-<script id="topbar-js">{% include "partials/js/topbar.js" %}</script>
-{% endblock %}

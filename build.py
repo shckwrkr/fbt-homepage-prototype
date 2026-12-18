@@ -8,7 +8,7 @@ import os
 import re
 import sys
 
-from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, Template
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
@@ -26,15 +26,15 @@ LEGAL_SLUGS = ["privacy", "terms"]
 # slug -> (шаблон, приоритет в sitemap или None, если страница туда не входит)
 PAGES = {
     "index": ("index.html", "1.0"),
-    "zhnets-10": ("zhnets-10.html", "0.9"),
-    "zhnets-15": ("zhnets-15.html", "0.9"),
-    "zhnets-21-sk": ("zhnets-21-sk.html", "0.9"),
-    "zhnets-recon": ("zhnets-recon.html", "0.9"),
-    "zhnets-21-relay": ("zhnets-21-relay.html", "0.9"),
+    "zhnets-10": ("model.html", "0.9"),
+    "zhnets-15": ("model.html", "0.9"),
+    "zhnets-21-sk": ("model.html", "0.9"),
+    "zhnets-recon": ("model.html", "0.9"),
+    "zhnets-21-relay": ("model.html", "0.9"),
     "about": ("about.html", "0.7"),
     "support": ("support.html", "0.7"),
-    "privacy": ("privacy.html", "0.2"),
-    "terms": ("terms.html", "0.2"),
+    "privacy": ("legal.html", "0.2"),
+    "terms": ("legal.html", "0.2"),
     "404": ("404.html", None),
 }
 OG_IMAGE = {
@@ -93,6 +93,17 @@ def alt_href(slug, lang):
     return ("../" if lang != DEFAULT_LANG else "en/") + slug + ".html"
 
 
+def resolve(node, ctx):
+    """Строки могут ссылаться на контекст ({{ home }}, {{ root }}): подставить значения."""
+    if isinstance(node, dict):
+        return {k: resolve(v, ctx) for k, v in node.items()}
+    if isinstance(node, (list, tuple)):
+        return [resolve(v, ctx) for v in node]
+    if isinstance(node, str) and "{{" in node:
+        return Template(node, keep_trailing_newline=True).render(**ctx)
+    return node
+
+
 def context(slug, lang):
     L = LANGS[lang]
     S = L["strings"]
@@ -107,17 +118,21 @@ def context(slug, lang):
         alt_locales=[LANGS[code]["locale"] for code in LANGS if code != lang],
         is_model=slug in MODEL_SLUGS,
         og_image=OG_IMAGE.get(slug, ""),
-        u=lambda s: s.format(**S["units"]),
+        u=lambda s: s.format(**S["units"], **S[slug].get("values", {})),
+        models=models.MODELS,
     )
     index = "" if is404 else "index.html"
     ctx["home_href"] = "#top" if slug == "index" else ctx["home"] + index
     ctx["line_href"] = ("" if slug == "index" else ctx["home"] + index) + "#line"
     if slug in MODEL_SLUGS:
-        ctx["m"] = models.MODELS.get(slug, {})
+        ctx["m"] = models.MODELS[slug]
         ctx["ml"] = S["model"]
+    for name in ("c", "t", "ml"):
+        if name in ctx:
+            ctx[name] = resolve(ctx[name], ctx)
     if slug in LEGAL_SLUGS:
         body = os.path.join(SRC, "content", "legal", lang, slug + ".html")
-        ctx["body"] = read(body) if os.path.exists(body) else ""
+        ctx["body"] = resolve(read(body), ctx)
     return ctx
 
 

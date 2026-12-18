@@ -1,0 +1,23 @@
+  <section class="chapter cta" id="contact" aria-labelledby="cta-title">
+    <img class="cta-wire" src="{{ root }}assets/img/wireframe.webp" alt="" loading="lazy">
+    <div class="wrap">
+      <h2 class="display" id="cta-title" data-reveal>{{ t.contact_display }}</h2>
+      <div class="cta-row">
+        <div class="cta-info" data-reveal>
+          <p class="lead" style="margin-top:0">{{ t.contact_lead }}</p>
+        </div>
+
+        <div class="cta-card" data-reveal>
+          <div class="lf-head"><h3>{{ c.contact_title }}</h3><span class="label">{{ c.contact_note }}</span></div>
+          <div class="contacts">
+            <div><span class="label">{{ c.contact_sales }}</span><a href="tel:+380734193736">+380 73 419 3736</a></div>
+            <div><span class="label">{{ c.contact_email }}</span><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a></div>
+          </div>
+          <div class="cc-actions">
+            <a class="btn btn-primary" href="tel:+380734193736">{{ c.contact_call }} <i data-lucide="phone"></i></a>
+            <a class="btn btn-ghost" href="mailto:flyingbirds.sales@gmail.com">{{ c.contact_write }} <i data-lucide="mail"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

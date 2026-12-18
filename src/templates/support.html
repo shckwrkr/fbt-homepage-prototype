@@ -13,33 +13,33 @@
 <main id="top" tabindex="-1">
   <section class="a-hero" aria-labelledby="a-title">
     <div class="wrap">
-      <nav class="crumbs label" aria-label="Навігація"><a href="{{ home }}index.html">Головна</a><span>/</span><span aria-current="page">Підтримка</span></nav>
-      <h1 class="display" id="a-title">Підтримка екіпажів і сервіс бортів</h1>
-      <p class="lead">Готуємо пілотів до передачі партії, додаємо детальну документацію до кожного виробу та залишаємося на прямому зв'язку з інженерами протягом усієї служби техніки.</p>
+      <nav class="crumbs label" aria-label="{{ t.crumbs_aria_label }}"><a href="{{ home }}index.html">{{ t.crumbs_a }}</a><span>/</span><span aria-current="page">{{ t.crumbs_span }}</span></nav>
+      <h1 class="display" id="a-title">{{ t.a_hero_display }}</h1>
+      <p class="lead">{{ t.a_hero_lead }}</p>
     </div>
   </section>
 
   <section class="chapter" data-theme="light" aria-labelledby="sp-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 class="display" id="sp-title">Що отримує підрозділ</h2>
-        <p class="lead">Комплексна підтримка з кожною партією: від першого знайомства до бойової роботи.</p>
+        <h2 class="display" id="sp-title">{{ t.chapter_display }}</h2>
+        <p class="lead">{{ t.chapter_lead }}</p>
       </div>
       <ul class="sp-cards" role="list">
         <li data-reveal>
           <i data-lucide="graduation-cap"></i>
-          <h3>Практична підготовка пілотів</h3>
-          <p>Передпольотний чекліст, запуск із бойовим навантаженням, робота під дією РЕБ та відпрацювання типових сценаріїв саме на тій модифікації, яку забирає розрахунок.</p>
+          <h3>{{ t.chapter_h3 }}</h3>
+          <p>{{ t.chapter_p }}</p>
         </li>
         <li data-reveal>
           <i data-lucide="book-open"></i>
-          <h3>Технічна документація</h3>
-          <p>Друкована та цифрова інструкція до партії: сітка частот, налаштування відеозв'язку та керування, післяпольотний регламент, коди помилок і польовий ремонт.</p>
+          <h3>{{ t.chapter_h3_2 }}</h3>
+          <p>{{ t.chapter_p_2 }}</p>
         </li>
         <li data-reveal>
           <i data-lucide="life-buoy"></i>
-          <h3>Прямий зв'язок з інженерами 24/7</h3>
-          <p>Чергові інженери на зв'язку цілодобово. Допомагаємо переналаштувати параметри, розібрати логи польотного контролера чи адаптувати комплектацію під нову задачу.</p>
+          <h3>{{ t.chapter_h3_3 }}</h3>
+          <p>{{ t.chapter_p_3 }}</p>
         </li>
       </ul>
     </div>
@@ -48,14 +48,14 @@
   <section class="chapter" aria-labelledby="sq-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 class="display" id="sq-title">Як це відбувається</h2>
-        <p class="lead">Від першого знайомства з «Жнецем» до бойових вильотів на позиціях.</p>
+        <h2 class="display" id="sq-title">{{ t.chapter_display_2 }}</h2>
+        <p class="lead">{{ t.chapter_lead_2 }}</p>
       </div>
       <ol class="sp-steps" role="list">
-        <li data-reveal><span class="n">01</span><h3>Тестовий виліт</h3><p>Демонструємо борт у польоті до замовлення та відповідаємо на технічні запитання розрахунку.</p></li>
-        <li data-reveal><span class="n">02</span><h3>Навчання екіпажу</h3><p>Практичні польоти з нашими інструкторами на бортах вашої конфігурації.</p></li>
-        <li data-reveal><span class="n">03</span><h3>Передача партії</h3><p>Віддаємо перевірені та налаштовані борти разом з інструкцією та контактами чергової зміни.</p></li>
-        <li data-reveal><span class="n">04</span><h3>Бойовий супровід</h3><p>Допомагаємо дистанційно, постачаємо ремонтні комплекти та запчастини, поки борти в строю.</p></li>
+        <li data-reveal><span class="n">01</span><h3>{{ t.chapter_h3_4 }}</h3><p>{{ t.chapter_p_4 }}</p></li>
+        <li data-reveal><span class="n">02</span><h3>{{ t.chapter_h3_5 }}</h3><p>{{ t.chapter_p_5 }}</p></li>
+        <li data-reveal><span class="n">03</span><h3>{{ t.chapter_h3_6 }}</h3><p>{{ t.chapter_p_6 }}</p></li>
+        <li data-reveal><span class="n">04</span><h3>{{ t.chapter_h3_7 }}</h3><p>{{ t.chapter_p_7 }}</p></li>
       </ol>
     </div>
   </section>
@@ -65,40 +65,18 @@
       <div class="sp-always" data-reveal>
         <div>
           <p class="figure">24/7</p>
-          <h2 class="display" id="sc-title">Інженерний зв'язок без вихідних</h2>
-          <p class="lead">Якщо виник збій зв'язку, пошкодження чи технічне питання на позиціях — пишіть або телефонуйте в будь-який час.</p>
+          <h2 class="display" id="sc-title">{{ t.chapter_display_3 }}</h2>
+          <p class="lead">{{ t.chapter_lead_3 }}</p>
         </div>
         <ul class="sp-ch" role="list">
-          <li><span class="label">Телефон</span><a href="tel:+380734193736">+380 73 419 3736</a></li>
-          <li><span class="label">Пошта</span><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a></li>
+          <li><span class="label">{{ t.chapter_li_label }}</span><a href="tel:+380734193736">+380 73 419 3736</a></li>
+          <li><span class="label">{{ t.chapter_li_label_2 }}</span><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="chapter cta" id="contact" aria-labelledby="cta-title">
-    <img class="cta-wire" src="{{ root }}assets/img/wireframe.webp" alt="" loading="lazy">
-    <div class="wrap">
-      <h2 class="display" id="cta-title" data-reveal>Запит на постачання та навчання</h2>
-      <div class="cta-row">
-        <div class="cta-info" data-reveal>
-          <p class="lead" style="margin-top:0">Для підрозділів Сил оборони. Опишіть задачу, дистанцію та потрібну кількість бортів.</p>
-        </div>
-
-        <div class="cta-card" data-reveal>
-          <div class="lf-head"><h3>Зв'яжіться з нами</h3><span class="label">Відповімо й підготуємо пропозицію</span></div>
-          <div class="contacts">
-            <div><span class="label">Відділ продажів</span><a href="tel:+380734193736">+380 73 419 3736</a></div>
-            <div><span class="label">Пошта</span><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a></div>
-          </div>
-          <div class="cc-actions">
-            <a class="btn btn-primary" href="tel:+380734193736">Подзвонити <i data-lucide="phone"></i></a>
-            <a class="btn btn-ghost" href="mailto:flyingbirds.sales@gmail.com">Написати <i data-lucide="mail"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+{% include "partials/contact.html" %}
 
 </main>
 {% endblock %}

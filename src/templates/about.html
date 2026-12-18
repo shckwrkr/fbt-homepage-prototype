@@ -13,14 +13,14 @@
 <main id="top" tabindex="-1">
   <section class="a-hero" aria-labelledby="a-title">
     <div class="wrap">
-      <nav class="crumbs label" aria-label="Навігація"><a href="{{ home }}index.html">Головна</a><span>/</span><span aria-current="page">Про нас</span></nav>
-      <h1 class="display" id="a-title">Від дронів для батька до власного виробництва</h1>
-      <p class="lead">Flying Birds Tech — виробник ударних і розвідувальних дронів «Жнець». Починали з волонтерства, тепер робимо серію для далекобійних задач.</p>
+      <nav class="crumbs label" aria-label="{{ t.crumbs_aria_label }}"><a href="{{ home }}index.html">{{ t.crumbs_a }}</a><span>/</span><span aria-current="page">{{ t.crumbs_span }}</span></nav>
+      <h1 class="display" id="a-title">{{ t.a_hero_display }}</h1>
+      <p class="lead">{{ t.a_hero_lead }}</p>
       <dl class="a-stats">
-        <div><dt>дронів передано в&nbsp;Сили оборони України</dt><dd class="accent">60 000+</dd></div>
-        <div><dt>дронів на місяць виробляємо зараз</dt><dd>3 000</dd></div>
-        <div><dt>людей у команді R&amp;D і виробництва</dt><dd>30+</dd></div>
-        <div><dt>дистанція виконання задач серією «Жнець»</dt><dd>75 км</dd></div>
+        <div><dt>{{ t.a_hero_dt }}</dt><dd class="accent">60 000+</dd></div>
+        <div><dt>{{ t.a_hero_dt_2 }}</dt><dd>3 000</dd></div>
+        <div><dt>{{ t.a_hero_dt_3 }}</dt><dd>30+</dd></div>
+        <div><dt>{{ t.a_hero_dt_4 }}</dt><dd>{{ t.a_hero_dd }}</dd></div>
       </dl>
     </div>
   </section>
@@ -28,15 +28,15 @@
   <section class="chapter a-founder" aria-labelledby="f-title">
     <div class="wrap f-grid">
       <figure class="f-photo" data-reveal>
-        <img src="{{ root }}assets/img/story-2023.webp?v=2" alt="Радомир Тютюнник з батьком Олександром, офіцером Повітряних сил ЗСУ" loading="lazy">
-        <figcaption>Радомир з батьком Олександром Тютюнником, офіцером Повітряних сил ЗСУ</figcaption>
+        <img src="{{ root }}assets/img/story-2023.webp?v=2" alt="{{ t.img_alt }}" loading="lazy">
+        <figcaption>{{ t.chapter_figcaption }}</figcaption>
       </figure>
       <div class="f-text">
-        <span class="label" data-reveal>Засновник</span>
-        <h2 class="display" id="f-title" data-reveal>Радомир Тютюнник</h2>
-        <p class="f-role" data-reveal>Директор Flying Birds Tech · розробник FPV-дронів</p>
+        <span class="label" data-reveal>{{ t.chapter_f_text }}</span>
+        <h2 class="display" id="f-title" data-reveal>{{ t.chapter_display }}</h2>
+        <p class="f-role" data-reveal>{{ t.chapter_f_role }}</p>
         <blockquote class="f-quote" data-reveal>
-          <p>«Сучасна війна змінюється щомісяця: дрони, РЕБ, антидронова боротьба. Великі компанії роками ведуть технологію до фронту. У мене не було років. Треба було допомогти батькові вже зараз»</p>
+          <p>{{ t.chapter_p }}</p>
         </blockquote>
       </div>
     </div>
@@ -45,27 +45,27 @@
   <section class="chapter" data-theme="light" aria-labelledby="t-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 class="display" id="t-title">Як ми росли</h2>
-        <p class="lead">Від збірки на донати до серійного виробництва.</p>
+        <h2 class="display" id="t-title">{{ t.chapter_display_2 }}</h2>
+        <p class="lead">{{ t.chapter_lead }}</p>
       </div>
       <ol class="t-cards" role="list">
         <li data-reveal>
           <div class="t-img"><img src="{{ root }}assets/img/story-2023.webp?v=2" alt="" loading="lazy" style="object-position:50% 0%"></div>
-          <span class="t-year">2023 · Харків</span>
-          <h3>Перші дрони для батька</h3>
-          <p>Радомир у Харкові збирає FPV для підрозділу батька на донати й власні гроші.</p>
+          <span class="t-year">{{ t.chapter_li }}</span>
+          <h3>{{ t.chapter_h3 }}</h3>
+          <p>{{ t.chapter_p_2 }}</p>
         </li>
         <li data-reveal>
           <div class="t-img"><img src="{{ root }}assets/img/story-odesa.webp" alt="" loading="lazy"></div>
           <span class="t-year">2025</span>
-          <h3>Власна розробка і виробництво</h3>
-          <p>Засновуємо Flying Birds Tech. Власні R&amp;D і виробнича лінія, у команді 30+ людей.</p>
+          <h3>{{ t.chapter_h3_2 }}</h3>
+          <p>{{ t.chapter_p_3 }}</p>
         </li>
         <li data-reveal>
           <div class="t-img t-img-product"><img src="{{ root }}assets/img/zh21sk.webp" alt="" loading="lazy"></div>
-          <span class="t-year accent">Зараз</span>
-          <h3>3 000 дронів на місяць</h3>
-          <p>Нові рішення та комплектація, розширення серії й виробничих потужностей.</p>
+          <span class="t-year accent">{{ t.chapter_li_2 }}</span>
+          <h3>{{ t.chapter_h3_3 }}</h3>
+          <p>{{ t.chapter_p_4 }}</p>
         </li>
       </ol>
     </div>
@@ -75,67 +75,45 @@
   <section class="chapter a-media" aria-labelledby="mc-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 class="display" id="mc-title">Про нас у медіа</h2>
-        <p class="lead">Матеріали про Flying Birds Tech і засновника компанії.</p>
+        <h2 class="display" id="mc-title">{{ t.chapter_display_3 }}</h2>
+        <p class="lead">{{ t.chapter_lead_2 }}</p>
       </div>
       <ul class="mc-list" role="list">
-        <li data-reveal><a href="https://suspilne.media/kharkiv/576531-16-ricnij-harkivanin-vigotovlae-droni-kamikadze-dla-vijskovih-pro-potrebi-bijciv-jomu-rozpoviv-batko-akij-sluzit/" target="_blank" rel="noopener"><span class="mc-top"><b>Суспільне Харків</b><time>25.09.2023</time></span><h3>16-річний школяр з Харкова збирає дрони для військових</h3><span class="mc-go">Читати <i data-lucide="arrow-up-right"></i></span></a></li>
-        <li data-reveal><a href="https://24tv.ua/shkolyar-vigotovlyaye-droni-dlya-viyskovih-skilki-vdalosya-zrobiti_n2418848" target="_blank" rel="noopener"><span class="mc-top"><b>24 Канал</b><time>25.10.2023</time></span><h3>Школяр виготовляє дрони для військових — скільки вдалося зробити</h3><span class="mc-go">Читати <i data-lucide="arrow-up-right"></i></span></a></li>
+        <li data-reveal><a href="https://suspilne.media/kharkiv/576531-16-ricnij-harkivanin-vigotovlae-droni-kamikadze-dla-vijskovih-pro-potrebi-bijciv-jomu-rozpoviv-batko-akij-sluzit/" target="_blank" rel="noopener"><span class="mc-top"><b>{{ t.chapter_li_3 }}</b><time>25.09.2023</time></span><h3>{{ t.chapter_h3_4 }}</h3><span class="mc-go">{{ t.chapter_li_4 }} <i data-lucide="arrow-up-right"></i></span></a></li>
+        <li data-reveal><a href="https://24tv.ua/shkolyar-vigotovlyaye-droni-dlya-viyskovih-skilki-vdalosya-zrobiti_n2418848" target="_blank" rel="noopener"><span class="mc-top"><b>{{ t.chapter_li_5 }}</b><time>25.10.2023</time></span><h3>{{ t.chapter_h3_5 }}</h3><span class="mc-go">{{ t.chapter_li_4 }} <i data-lucide="arrow-up-right"></i></span></a></li>
       </ul>
     </div>
   </section>
 
   <section class="chapter a-mission" aria-labelledby="m-title">
     <div class="wrap">
-      <span class="label" data-reveal>Місія</span>
-      <h2 class="display" id="m-title" data-reveal>Наближати перемогу, надаючи Силам оборони якісні вироби для виконання бойових завдань</h2>
+      <span class="label" data-reveal>{{ t.chapter_wrap }}</span>
+      <h2 class="display" id="m-title" data-reveal>{{ t.chapter_display_4 }}</h2>
     </div>
   </section>
 
   <section class="chapter" data-theme="light" id="units" aria-labelledby="units-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 class="display" id="units-title">Хто літає з нашими птахами</h2>
-        <p class="lead">Підрозділи Сил оборони, які вже використовують наші дрони.</p>
+        <h2 class="display" id="units-title">{{ t.units_display }}</h2>
+        <p class="lead">{{ t.units_lead }}</p>
       </div>
 
       <ul class="units-grid" role="list">
-          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/72_ombr.png" alt="" width="60" height="72" loading="lazy"><span>72-га окрема механізована бригада імені Чорних Запорожців</span></li>
-          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/astur.png" alt="" width="60" height="72" loading="lazy"><span>420-й окремий полк безпілотних систем ASTUR</span></li>
-          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/skelia.png" alt="" width="60" height="72" loading="lazy"><span>425-й окремий штурмовий полк «Скеля»</span></li>
-          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/khartiia.png" alt="" width="60" height="72" loading="lazy"><span>13-та бригада оперативного призначення «Хартія»</span></li>
-          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/materyk.png" alt="" width="60" height="72" loading="lazy"><span>БТГр «Материк»</span></li>
-          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/16_ak.png" alt="" width="60" height="72" loading="lazy"><span>16-й армійський корпус</span></li>
-          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/ngu.png" alt="" width="60" height="72" loading="lazy"><span>Національна гвардія України</span></li>
-          <li class="unit unit-total" data-reveal><p class="figure">60 000+</p><span>дронів передано в&nbsp;Сили оборони України</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/72_ombr.png" alt="" width="60" height="72" loading="lazy"><span>{{ t.units_unit }}</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/astur.png" alt="" width="60" height="72" loading="lazy"><span>{{ t.units_unit_2 }}</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/skelia.png" alt="" width="60" height="72" loading="lazy"><span>{{ t.units_unit_3 }}</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/khartiia.png" alt="" width="60" height="72" loading="lazy"><span>{{ t.units_unit_4 }}</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/materyk.png" alt="" width="60" height="72" loading="lazy"><span>{{ t.units_unit_5 }}</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/16_ak.png" alt="" width="60" height="72" loading="lazy"><span>{{ t.units_unit_6 }}</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/ngu.png" alt="" width="60" height="72" loading="lazy"><span>{{ t.units_unit_7 }}</span></li>
+          <li class="unit unit-total" data-reveal><p class="figure">60 000+</p><span>{{ t.units_unit_8 }}</span></li>
       </ul>
 
     </div>
   </section>
 
-  <section class="chapter cta" id="contact" aria-labelledby="cta-title">
-    <img class="cta-wire" src="{{ root }}assets/img/wireframe.webp" alt="" loading="lazy">
-    <div class="wrap">
-      <h2 class="display" id="cta-title" data-reveal>Працюймо разом</h2>
-      <div class="cta-row">
-        <div class="cta-info" data-reveal>
-          <p class="lead" style="margin-top:0">Для підрозділів Сил оборони. Розкажіть про задачу — підберемо модель і підготуємо пропозицію.</p>
-        </div>
-
-        <div class="cta-card" data-reveal>
-          <div class="lf-head"><h3>Зв'яжіться з нами</h3><span class="label">Відповімо й підготуємо пропозицію</span></div>
-          <div class="contacts">
-            <div><span class="label">Відділ продажів</span><a href="tel:+380734193736">+380 73 419 3736</a></div>
-            <div><span class="label">Пошта</span><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a></div>
-          </div>
-          <div class="cc-actions">
-            <a class="btn btn-primary" href="tel:+380734193736">Подзвонити <i data-lucide="phone"></i></a>
-            <a class="btn btn-ghost" href="mailto:flyingbirds.sales@gmail.com">Написати <i data-lucide="mail"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+{% include "partials/contact.html" %}
 
 </main>
 {% endblock %}

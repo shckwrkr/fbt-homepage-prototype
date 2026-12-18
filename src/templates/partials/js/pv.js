@@ -32,8 +32,8 @@
       load();
       if(v.paused){ cards.forEach(function(o){ if(o!==card){ var ov=o.querySelector('video'); ov.pause(); o.classList.remove('playing'); } });
         v.play().then(function(){ card.classList.add('playing'); }).catch(function(){});
-        play.setAttribute('aria-label','Пауза');
-      } else { v.pause(); card.classList.remove('playing'); play.setAttribute('aria-label','Відтворити'); }
+        play.setAttribute('aria-label','{{ c.video_pause }}');
+      } else { v.pause(); card.classList.remove('playing'); play.setAttribute('aria-label','{{ c.video_play }}'); }
     });
   });
 })();

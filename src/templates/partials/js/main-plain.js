@@ -9,7 +9,7 @@
     var o=typeof open==='boolean'?open:!mnav.classList.contains('open');
     mnav.classList.toggle('open',o);
     menuBtn.setAttribute('aria-expanded',o?'true':'false');
-    menuBtn.setAttribute('aria-label',o?'Закрити меню':'Меню');
+    menuBtn.setAttribute('aria-label',o?'{{ c.menu_close }}':'{{ c.menu_open }}');
     document.body.style.overflow=o?'hidden':'';
   }
   if(menuBtn&&mnav){

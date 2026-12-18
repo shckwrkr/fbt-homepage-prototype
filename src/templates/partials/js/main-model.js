@@ -9,7 +9,7 @@
     var o=typeof open==='boolean'?open:!mnav.classList.contains('open');
     mnav.classList.toggle('open',o);
     menuBtn.setAttribute('aria-expanded',o?'true':'false');
-    menuBtn.setAttribute('aria-label',o?'Закрити меню':'Меню');
+    menuBtn.setAttribute('aria-label',o?'{{ c.menu_close }}':'{{ c.menu_open }}');
     document.body.style.overflow=o?'hidden':'';
   }
   if(menuBtn&&mnav){
@@ -65,9 +65,9 @@
     // Add mobile bottom stepper navigation inside each step
     var nav=document.createElement('div');
     nav.className='step-nav-m';
-    nav.innerHTML='<button type="button" class="s-prev" '+(i===0?'disabled':'')+' aria-label="Попередній етап">← Попередній</button>' +
+    nav.innerHTML='<button type="button" class="s-prev" '+(i===0?'disabled':'')+' aria-label="{{ ml.step_prev_label }}">← {{ ml.step_prev }}</button>' +
       '<span>'+('0'+(i+1)).slice(-2)+' / '+('0'+steps.length).slice(-2)+'</span>' +
-      '<button type="button" class="s-next" '+(i===steps.length-1?'disabled':'')+' aria-label="Наступний етап">Наступний →</button>';
+      '<button type="button" class="s-next" '+(i===steps.length-1?'disabled':'')+' aria-label="{{ ml.step_next_label }}">{{ ml.step_next }} →</button>';
     var pBtn=nav.querySelector('.s-prev'), nBtn=nav.querySelector('.s-next');
     if(pBtn) pBtn.addEventListener('click',function(){if(i>0)setStep(i-1)});
     if(nBtn) nBtn.addEventListener('click',function(){if(i<steps.length-1)setStep(i+1)});

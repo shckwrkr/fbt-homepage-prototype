@@ -14,39 +14,17 @@
 <main id="top" tabindex="-1">
   <section class="a-hero nf" aria-labelledby="a-title">
     <div class="wrap">
-      <p class="label nf-code">Помилка 404</p>
-      <h1 class="display" id="a-title">Сторінку не знайдено</h1>
-      <p class="lead">Можливо, адресу змінено або в ній помилка. Перейдіть на головну або оберіть модель серії «Жнець».</p>
+      <p class="label nf-code">{{ t.a_hero_label }}</p>
+      <h1 class="display" id="a-title">{{ t.a_hero_display }}</h1>
+      <p class="lead">{{ t.a_hero_lead }}</p>
       <div class="nf-links">
-        <a class="btn btn-primary" href="{{ home }}">На головну <i data-lucide="arrow-right"></i></a>
-        <a class="btn btn-ghost" href="{{ home }}#line">Лінійка «Жнець»</a>
+        <a class="btn btn-primary" href="{{ home }}">{{ t.a_hero_nf_links_btn }} <i data-lucide="arrow-right"></i></a>
+        <a class="btn btn-ghost" href="{{ home }}#line">{{ t.a_hero_nf_links }}</a>
       </div>
     </div>
   </section>
 
-  <section class="chapter cta" id="contact" aria-labelledby="cta-title">
-    <img class="cta-wire" src="{{ root }}assets/img/wireframe.webp" alt="" loading="lazy">
-    <div class="wrap">
-      <h2 class="display" id="cta-title" data-reveal>Працюймо разом</h2>
-      <div class="cta-row">
-        <div class="cta-info" data-reveal>
-          <p class="lead" style="margin-top:0">Для підрозділів Сил оборони. Розкажіть про задачу — підберемо модель і підготуємо пропозицію.</p>
-        </div>
-
-        <div class="cta-card" data-reveal>
-          <div class="lf-head"><h3>Зв'яжіться з нами</h3><span class="label">Відповімо й підготуємо пропозицію</span></div>
-          <div class="contacts">
-            <div><span class="label">Відділ продажів</span><a href="tel:+380734193736">+380 73 419 3736</a></div>
-            <div><span class="label">Пошта</span><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a></div>
-          </div>
-          <div class="cc-actions">
-            <a class="btn btn-primary" href="tel:+380734193736">Подзвонити <i data-lucide="phone"></i></a>
-            <a class="btn btn-ghost" href="mailto:flyingbirds.sales@gmail.com">Написати <i data-lucide="mail"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+{% include "partials/contact.html" %}
 
 </main>
 {% endblock %}
