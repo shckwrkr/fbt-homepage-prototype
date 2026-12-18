@@ -51,7 +51,7 @@ OG_IMAGE = {
     "zhnets-21-relay": "og-relay.jpg"
 }
 CYRILLIC = re.compile(r"[Ѐ-ӿ]")
-ALLOWED_CYRILLIC = []  # точные подстроки, допустимые в английских страницах
+ALLOWED_CYRILLIC = ["Мова / Language"]  # точные подстроки, допустимые в английских страницах
 REF = re.compile(r'(?:href|src|poster)="([^"]+)"|url\(["\']?([^)"\']+)["\']?\)')
 SKIP = ("http:", "https:", "mailto:", "tel:", "data:", "//")
 
@@ -189,7 +189,19 @@ def check_links(out_dir, rel_path, html):
 
 
 def sitemap():
-    return ""  # задача 6
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for lang in LANGS:
+        for slug, (_, priority) in PAGES.items():
+            if priority is None:
+                continue
+            links = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (code, page_url(slug, code))
+                            for code in LANGS)
+            links += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % page_url(slug, DEFAULT_LANG)
+            out.append("  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>%s</url>"
+                       % (page_url(slug, lang), LASTMOD, priority, links))
+    out.append("</urlset>")
+    return "\n".join(out) + "\n"
 
 
 def build(out_dir):

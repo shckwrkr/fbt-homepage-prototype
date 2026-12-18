@@ -5,6 +5,7 @@
   <div class="wrap">
     <span class="tb-ua"><span class="ua-flag" aria-hidden="true"></span><b>{{ c.wrap_tb_ua }}</b></span>
     <span class="tb-right"><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a><a href="tel:+380734193736">+380 73 419 3736</a></span>
+{% include "partials/lang_switch.html" %}
   </div>
 </div>
 <header class="site-header">
@@ -31,5 +32,6 @@
   <a href="{{ home }}support.html"{% if slug == "support" %} aria-current="page"{% endif %}>{{ c.mobile_nav_2 }}</a>
   <a href="#contact">{{ c.mobile_nav_3 }}</a>
   <a class="btn btn-primary" href="#contact">{{ c.mobile_nav_4 }}</a>
+{% include "partials/lang_switch.html" %}
 </nav>
 

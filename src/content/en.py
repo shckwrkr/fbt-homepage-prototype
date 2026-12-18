@@ -1,6 +1,7 @@
 """English strings. The key set must match uk.py."""
 T = {
     "common": {
+        "lang_label": "Мова / Language",
         "text": "Skip to main content",
         "wrap_tb_ua": "Made in Ukraine",
         "brand_aria_label": "Flying Birds Tech — home",

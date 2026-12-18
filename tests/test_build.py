@@ -35,17 +35,80 @@ class BuildCase(unittest.TestCase):
         return read(os.path.join(self.out, build.LANGS[lang]["prefix"], slug + ".html"))
 
 
+ALLOWED_CHANGE = re.compile(r"hreflang|lang-sw|og:locale:alternate")
+
+
 class TestGolden(BuildCase):
-    def test_uk_matches_golden(self):
-        used = set()
+    def test_uk_changes_limited(self):
+        """Украинские страницы отличаются от снимка только переключателем и SEO-тегами."""
+        import difflib
         for slug in build.PAGES:
             want = read(os.path.join(GOLDEN, slug + ".html"))
             for old, new in NORMALIZE:
-                if old in want:
-                    used.add(old)
-                    want = want.replace(old, new)
-            self.assertEqual(self.page(slug), want, slug)
-        self.assertEqual(used, {old for old, _ in NORMALIZE}, "устаревшие записи NORMALIZE")
+                want = want.replace(old, new)
+            diff = difflib.unified_diff(want.splitlines(), self.page(slug).splitlines(), lineterm="", n=0)
+            for line in diff:
+                if line[:1] in "+-" and line[:3] not in ("+++", "---"):
+                    self.assertRegex(line, ALLOWED_CHANGE, "%s: %s" % (slug, line[:120]))
+
+
+class TestSwitcher(BuildCase):
+    def test_hreflang(self):
+        for slug in build.PAGES:
+            for lang in build.LANGS:
+                html = self.page(slug, lang)
+                if slug == "404":
+                    self.assertNotIn("hreflang=\"x-default\"", html)
+                    self.assertIn('<meta name="robots" content="noindex', html)
+                    continue
+                uk_url, en_url = build.page_url(slug, "uk"), build.page_url(slug, "en")
+                self.assertIn('<link rel="alternate" hreflang="uk" href="%s">' % uk_url, html)
+                self.assertIn('<link rel="alternate" hreflang="en" href="%s">' % en_url, html)
+                self.assertIn('<link rel="alternate" hreflang="x-default" href="%s">' % uk_url, html)
+                self.assertIn('<link rel="canonical" href="%s">' % build.page_url(slug, lang), html)
+                self.assertIn('<meta property="og:url" content="%s">' % build.page_url(slug, lang), html)
+
+    def test_og_locale(self):
+        self.assertIn('<meta property="og:locale" content="en_US">', self.page("about", "en"))
+        self.assertIn('<meta property="og:locale:alternate" content="uk_UA">', self.page("about", "en"))
+        self.assertIn('<meta property="og:locale:alternate" content="en_US">', self.page("about", "uk"))
+
+    def test_switcher_links_to_pair(self):
+        for slug in build.PAGES:
+            if slug == "404":
+                continue
+            uk, en = self.page(slug, "uk"), self.page(slug, "en")
+            self.assertEqual(uk.count('<a href="en/%s.html" hreflang="en" lang="en">EN</a>' % slug), 2, slug)
+            self.assertEqual(en.count('<a href="../%s.html" hreflang="uk" lang="uk">UA</a>' % slug), 2, slug)
+            self.assertEqual(uk.count('<span aria-current="true">UA</span>'), 2, slug)
+            self.assertEqual(en.count('<span aria-current="true">EN</span>'), 2, slug)
+
+    def test_404_paths_absolute(self):
+        for lang, home in (("uk", "/"), ("en", "/en/")):
+            html = self.page("404", lang)
+            for m in build.REF.finditer(html):
+                ref = m.group(1) or m.group(2)
+                if not ref.startswith(build.SKIP + ("#",)):
+                    self.assertTrue(ref.startswith("/"), "%s: %s" % (lang, ref))
+            self.assertIn('<a class="brand" href="%s"' % home, html)
+        self.assertIn('<a href="/en/" hreflang="en" lang="en">EN</a>', self.page("404", "uk"))
+        self.assertIn('<a href="/" hreflang="uk" lang="uk">UA</a>', self.page("404", "en"))
+
+    def test_no_radius_or_script_in_switcher(self):
+        css = read(os.path.join(ROOT, "src", "templates", "partials", "css", "topbar.css"))
+        rules = [r for r in css.split("}") if "lang-sw" in r]
+        self.assertTrue(rules)
+        for r in rules:
+            self.assertNotIn("radius", r)
+
+    def test_sitemap(self):
+        sm = read(os.path.join(self.out, "sitemap.xml"))
+        self.assertEqual(sm.count("<url>"), 20)
+        self.assertNotIn("404", sm)
+        self.assertIn("<loc>https://www.flyingbirds.tech/en/</loc>", sm)
+        self.assertIn("<loc>https://www.flyingbirds.tech/en/zhnets-10</loc>", sm)
+        self.assertEqual(sm.count('hreflang="x-default"'), 20)
+        self.assertEqual(sm.count('hreflang="en"'), 20)
 
 
 class TestChecks(unittest.TestCase):

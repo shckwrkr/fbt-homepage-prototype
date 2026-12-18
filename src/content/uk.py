@@ -1,6 +1,7 @@
 """Украинские строки. Набор ключей обязан совпадать с en.py."""
 T = {
     "common": {
+        "lang_label": "Мова / Language",
         "text": "Перейти до основного вмісту",
         "wrap_tb_ua": "Вироблено в Україні",
         "brand_aria_label": "Flying Birds Tech — на початок",

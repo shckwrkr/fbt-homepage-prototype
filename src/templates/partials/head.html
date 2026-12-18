@@ -9,9 +9,15 @@
 <meta name="description" content="{{ t.description }}">
 <!-- og -->
 <link rel="canonical" href="{{ url[lang] }}">
+<link rel="alternate" hreflang="uk" href="{{ url.uk }}">
+<link rel="alternate" hreflang="en" href="{{ url.en }}">
+<link rel="alternate" hreflang="x-default" href="{{ url.uk }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flying Birds Tech">
 <meta property="og:locale" content="{{ locale }}">
+{% for loc in alt_locales %}
+<meta property="og:locale:alternate" content="{{ loc }}">
+{% endfor %}
 <meta property="og:title" content="{{ t.title }}">
 <meta property="og:description" content="{{ t.description }}">
 <meta property="og:url" content="{{ url[lang] }}">
