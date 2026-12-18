@@ -35,7 +35,7 @@ class BuildCase(unittest.TestCase):
         return read(os.path.join(self.out, build.LANGS[lang]["prefix"], slug + ".html"))
 
 
-ALLOWED_CHANGE = re.compile(r"hreflang|lang-sw|og:locale:alternate|lang\(en\)")
+ALLOWED_CHANGE = re.compile(r"hreflang|lang-sw|og:locale:alternate|lang\(en\)|googletagmanager|dataLayer|gtag\(|^[+-]\s*</?script>$")
 
 
 class TestGolden(BuildCase):
@@ -219,6 +219,16 @@ class TestResolve(unittest.TestCase):
         strings = {"a": 'x <a href="{{ home }}p.html">y</a>', "b": ["{{ root }}z", "plain"]}
         got = build.resolve(strings, {"home": "/en/", "root": "../"})
         self.assertEqual(got, {"a": 'x <a href="/en/p.html">y</a>', "b": ["../z", "plain"]})
+
+
+class TestAnalytics(BuildCase):
+    def test_gtm_on_every_page(self):
+        for lang in build.LANGS:
+            for slug in build.PAGES:
+                html = self.page(slug, lang)
+                head = html[:html.index("</head>")]
+                self.assertEqual(head.count('<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-597TH25N"></script>'), 1, (lang, slug))
+                self.assertEqual(head.count("gtag('js', new Date());"), 1, (lang, slug))
 
 
 class TestReview(unittest.TestCase):
