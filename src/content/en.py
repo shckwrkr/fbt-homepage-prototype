@@ -214,7 +214,7 @@ T = {
         "a_aria_label_4": "Zhnets Recon: details",
         "line_th_12": "Zhnets 21 Relay",
         "line_td_9": "Relay · 21″",
-        "line_cmp_num_6": "extends the link for the series",
+        "line_cmp_num_6": "extends the series link",
         "line_td_10": "HORN 300R antenna",
         "a_aria_label_5": "Zhnets 21 Relay: details",
         "img_alt_5": "Radomyr Tiutiunnyk with his father Oleksandr, an officer of the Air Force of the Armed Forces of Ukraine",
@@ -593,7 +593,7 @@ T = {
                 "text": "Control and navigation via Starlink Mini — a link at ranges up to 75 km.",
                 "labels": [
                     "Control",
-                    "Breadcrumb",
+                    "Navigation",
                     "Range"
                 ]
             },
@@ -617,7 +617,7 @@ T = {
             "Motors",
             "Camera",
             "Control",
-            "Breadcrumb",
+            "Navigation",
             "Battery",
             "Range",
             "Speed",

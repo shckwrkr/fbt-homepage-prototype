@@ -229,10 +229,34 @@ def build(out_dir):
         raise BuildError("\n".join(errs))
 
 
+def review():
+    uk_s = dict(flatten(LANGS["uk"]["strings"]))
+    en_s = dict(flatten(LANGS["en"]["strings"]))
+    out = ["# Английский текст на вычитку", ""]
+    section = None
+    for key, uk_v in uk_s.items():
+        top = key.split(".")[0].split("[")[0]
+        if top != section:
+            section = top
+            out += ["## %s" % section, ""]
+        if uk_v == en_s[key]:
+            continue  # не переводится (например, название бренда)
+        out += ["`%s`" % key, "", "- UA: %s" % uk_v, "- EN: %s" % en_s[key], ""]
+    for slug in LEGAL_SLUGS:
+        out += ["## %s (документ целиком)" % slug, "",
+                "См. `src/content/legal/en/%s.html` рядом с `src/content/legal/uk/%s.html`." % (slug, slug), ""]
+    return "\n".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=HERE)
+    ap.add_argument("--review")
     args = ap.parse_args()
+    if args.review:
+        write(os.path.abspath(args.review), review())
+        print("Выгружено: %s" % args.review)
+        return
     try:
         build(args.out)
     except BuildError as e:

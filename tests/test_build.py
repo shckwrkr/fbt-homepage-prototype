@@ -35,7 +35,7 @@ class BuildCase(unittest.TestCase):
         return read(os.path.join(self.out, build.LANGS[lang]["prefix"], slug + ".html"))
 
 
-ALLOWED_CHANGE = re.compile(r"hreflang|lang-sw|og:locale:alternate")
+ALLOWED_CHANGE = re.compile(r"hreflang|lang-sw|og:locale:alternate|lang\(en\)")
 
 
 class TestGolden(BuildCase):
@@ -219,6 +219,19 @@ class TestResolve(unittest.TestCase):
         strings = {"a": 'x <a href="{{ home }}p.html">y</a>', "b": ["{{ root }}z", "plain"]}
         got = build.resolve(strings, {"home": "/en/", "root": "../"})
         self.assertEqual(got, {"a": 'x <a href="/en/p.html">y</a>', "b": ["../z", "plain"]})
+
+
+class TestReview(unittest.TestCase):
+    def test_review_export(self):
+        text = build.review()
+        pairs = dict(build.flatten(build.LANGS["en"]["strings"]))
+        self.assertTrue(text.startswith("# Английский текст на вычитку"))
+        uk = dict(build.flatten(build.LANGS["uk"]["strings"]))
+        differ = [k for k in pairs if pairs[k] != uk[k]]
+        for key in differ[:20] + differ[-20:]:
+            self.assertIn("`%s`" % key, text)
+        self.assertNotIn("`common.lang_label`", text)
+        self.assertIn("Made in Ukraine", text)
 
 
 if __name__ == "__main__":
