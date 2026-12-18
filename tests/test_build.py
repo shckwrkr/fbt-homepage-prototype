@@ -1,3 +1,4 @@
+import html as html_mod
 import os, re, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +39,13 @@ class BuildCase(unittest.TestCase):
 ALLOWED_CHANGE = re.compile(r"hreflang|lang-sw|og:locale:alternate|lang\(en\)|googletagmanager|dataLayer|gtag\(|^[+-]\s*</?script>$")
 
 
+# Правки украинской вёрстки вне переключателя — только перечисленные здесь дословно.
+ALLOWED_LINES = {
+    '@media (max-width:480px){.topbar .wrap{gap:10px}.tb-ua b{font-size:10px;letter-spacing:.04em;white-space:nowrap}.tb-right a{font-size:11px;white-space:nowrap}}',
+    '@media (max-width:350px){.tb-right a[href^="tel"]{display:none}}',
+}
+
+
 class TestGolden(BuildCase):
     def test_uk_changes_limited(self):
         """Украинские страницы отличаются от снимка только переключателем и SEO-тегами."""
@@ -49,7 +57,13 @@ class TestGolden(BuildCase):
             diff = difflib.unified_diff(want.splitlines(), self.page(slug).splitlines(), lineterm="", n=0)
             for line in diff:
                 if line[:1] in "+-" and line[:3] not in ("+++", "---"):
+                    if line[1:] in ALLOWED_LINES:
+                        continue
                     self.assertRegex(line, ALLOWED_CHANGE, "%s: %s" % (slug, line[:120]))
+                    selectors = re.findall(r"([^{}]+)\{[^{}]*\}", re.sub(r"^.@media[^{]*\{", "", line))
+                    if "lang-sw" in line and selectors:
+                        for sel in selectors:
+                            self.assertIn("lang-sw", sel, "%s: чужое правило в строке переключателя: %s" % (slug, sel))
 
 
 class TestSwitcher(BuildCase):
@@ -140,7 +154,10 @@ class TestChecks(unittest.TestCase):
         shutil.rmtree(d)
 
 
-BANNED = [r"\bdeep", r"\bdepth", r"reaper", r"odes{1,2}a", r"\b[MG]Hz\b"]
+BANNED = [r"\bdeep", r"\bdepth", r"reaper", r"odes{1,2}a", r"\b[MGk]Hz\b"]
+BANNED_UK = [r"одес", r"odes{1,2}a", r"глибин", r"глибок", r"\b[МГк]Гц\b", r"\b[MGk]Hz\b"]
+ATTR_TEXT = re.compile(r'\b(?:content|alt|aria-label|title)="([^"]*)"')
+ATTR_REF = re.compile(r'\b(?:src|href|srcset|data-src|poster)="([^"]*)"')
 TAG = re.compile(r"</?([a-zA-Z0-9]+)")
 STRIP = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>", re.S)
 NUM = re.compile(r"\d+(?:[.,]\d+)?")
@@ -181,6 +198,25 @@ class TestEnglish(BuildCase):
                 m = re.search(pat, text, re.I)
                 self.assertIsNone(m, "%s: %s" % (slug, m and text[max(0, m.start() - 30):m.end() + 30]))
 
+    def test_banned_terms_in_markup(self):
+        """Запрещённое не должно попасть и в атрибуты: описание, alt, имена файлов."""
+        raw = {"en": BANNED, "uk": BANNED_UK}
+        for lang, pats in raw.items():
+            for slug in build.PAGES:
+                page = self.page(slug, lang)
+                html = " | ".join(ATTR_TEXT.findall(page) + ATTR_REF.findall(page))
+                for pat in pats:
+                    m = re.search(pat, html, re.I)
+                    self.assertIsNone(m, "%s/%s: %s" % (lang, slug, m and html[max(0, m.start() - 40):m.end() + 20]))
+
+    def test_numbers_match_in_attributes(self):
+        for slug in build.PAGES:
+            got = {}
+            for lang in ("uk", "en"):
+                vals = ATTR_TEXT.findall(self.page(slug, lang))
+                got[lang] = [n.replace(",", ".") for n in NUM.findall(html_mod.unescape(" ".join(vals)))]
+            self.assertEqual(got["uk"], got["en"], slug)
+
     def test_js_strings_safe(self):
         en = build.LANGS["en"]["strings"]
         for key in ("menu_close", "menu_open", "video_pause", "video_play"):
@@ -219,6 +255,11 @@ class TestResolve(unittest.TestCase):
         strings = {"a": 'x <a href="{{ home }}p.html">y</a>', "b": ["{{ root }}z", "plain"]}
         got = build.resolve(strings, {"home": "/en/", "root": "../"})
         self.assertEqual(got, {"a": 'x <a href="/en/p.html">y</a>', "b": ["../z", "plain"]})
+
+
+    def test_unknown_variable_fails(self):
+        with self.assertRaises(Exception):
+            build.resolve({"a": "{{ hom }}about.html"}, {"home": ""})
 
 
 class TestAnalytics(BuildCase):

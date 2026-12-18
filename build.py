@@ -101,7 +101,7 @@ def resolve(node, ctx):
     if isinstance(node, (list, tuple)):
         return [resolve(v, ctx) for v in node]
     if isinstance(node, str) and "{{" in node:
-        return Template(node, keep_trailing_newline=True).render(**ctx)
+        return Template(node, keep_trailing_newline=True, undefined=StrictUndefined).render(**ctx)
     return node
 
 
