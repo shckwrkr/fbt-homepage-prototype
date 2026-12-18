@@ -77,6 +77,67 @@ class TestChecks(unittest.TestCase):
         shutil.rmtree(d)
 
 
+BANNED = [r"\bdeep", r"\bdepth", r"reaper", r"odes{1,2}a", r"\b[MG]Hz\b"]
+TAG = re.compile(r"</?([a-zA-Z0-9]+)")
+STRIP = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>", re.S)
+NUM = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def visible(html):
+    return STRIP.sub(" ", html)
+
+
+class TestEnglish(BuildCase):
+    def test_en_pages_exist(self):
+        for slug in build.PAGES:
+            self.assertIn('<html lang="en">', self.page(slug, "en"), slug)
+
+    def test_no_cyrillic(self):
+        for slug in build.PAGES:
+            self.assertEqual(build.check_cyrillic(slug, self.page(slug, "en")), [], slug)
+
+    def test_keys_match(self):
+        self.assertEqual(build.check_keys(), [])
+
+    def test_inline_tags_match(self):
+        uk = dict(build.flatten(build.LANGS["uk"]["strings"]))
+        en = dict(build.flatten(build.LANGS["en"]["strings"]))
+        for key, value in uk.items():
+            self.assertEqual(sorted(TAG.findall(value)), sorted(TAG.findall(en[key])), key)
+
+    def test_numbers_match(self):
+        for slug in build.MODEL_SLUGS + ["index"]:
+            uk_nums = [n.replace(",", ".") for n in NUM.findall(visible(self.page(slug, "uk")))]
+            en_nums = [n.replace(",", ".") for n in NUM.findall(visible(self.page(slug, "en")))]
+            self.assertEqual(uk_nums, en_nums, slug)
+
+    def test_banned_terms(self):
+        for slug in build.PAGES:
+            text = visible(self.page(slug, "en"))
+            for pat in BANNED:
+                m = re.search(pat, text, re.I)
+                self.assertIsNone(m, "%s: %s" % (slug, m and text[max(0, m.start() - 30):m.end() + 30]))
+
+    def test_js_strings_safe(self):
+        en = build.LANGS["en"]["strings"]
+        for key in ("menu_close", "menu_open", "video_pause", "video_play"):
+            self.assertNotRegex(en["common"][key], r"['\"\\]", key)
+        for key in ("step_prev", "step_prev_label", "step_next", "step_next_label"):
+            self.assertNotRegex(en["model"][key], r"['\"\\]", key)
+
+    def test_legal_precedence_line(self):
+        for slug in build.LEGAL_SLUGS:
+            self.assertIn("In case of discrepancy, the Ukrainian version prevails", self.page(slug, "en"))
+
+    def test_legal_structure_matches(self):
+        for slug in build.LEGAL_SLUGS:
+            path = os.path.join(ROOT, "src", "content", "legal", "%s", slug + ".html")
+            uk_tags = TAG.findall(read(path % "uk"))
+            en_tags = TAG.findall(read(path % "en"))
+            # в английской версии на один абзац больше — строка о приоритете
+            self.assertEqual(en_tags, uk_tags + ["p", "p"], slug)
+
+
 class TestTemplates(unittest.TestCase):
     def test_templates_have_no_cyrillic(self):
         bad = []

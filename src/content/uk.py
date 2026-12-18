@@ -51,7 +51,8 @@ T = {
         "g": "г",
         "kmh": "км/год",
         "range": "дальність",
-        "warhead": "БЧ"
+        "warhead": "БЧ",
+        "dec": ","
     },
     "model": {
         "chapter_display": "Інші моделі серії",

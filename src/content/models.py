@@ -44,7 +44,7 @@ MODELS = {'zhnets-10': {'stats': ['<b>50</b> {km}', '{up_to} <b>40</b> {min}', '
                   'img_wire': False,
                   'callouts': [['50', '37'], ['28', '25']],
                   'steps': [['Starlink Mini', '{up_to} 75 {km}'], ['21″', '{up_to} 65 {min}'], []],
-                  'specs': ['21″', 'Starlink Mini', '{up_to} 75 {km}', '{up_to} 65 {min}', '1,5–2 {kg}'],
+                  'specs': ['21″', 'Starlink Mini', '{up_to} 75 {km}', '{up_to} 65 {min}', '1{dec}5–2 {kg}'],
                   'hero_class': 'pc-z21sk',
                   'cover_img': 'zh21sk-clean.webp',
                   'others': ['zhnets-10', 'zhnets-15', 'zhnets-recon', 'zhnets-21-relay'],

@@ -13,13 +13,14 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, Template
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
 sys.path.insert(0, SRC)
-from content import models, uk  # noqa: E402
+from content import en, models, uk  # noqa: E402
 
 BASE_URL = "https://www.flyingbirds.tech"
 LASTMOD = "2026-12-18"  # обновлять при изменении содержимого
 DEFAULT_LANG = "uk"
 LANGS = {
     "uk": dict(prefix="", locale="uk_UA", strings=uk.T),
+    "en": dict(prefix="en/", locale="en_US", strings=en.T),
 }
 MODEL_SLUGS = ["zhnets-10", "zhnets-15", "zhnets-21-sk", "zhnets-recon", "zhnets-21-relay"]
 LEGAL_SLUGS = ["privacy", "terms"]
