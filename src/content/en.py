@@ -329,7 +329,7 @@ T = {
         "crumbs_a": "Home",
         "crumbs_span": "Privacy Policy",
         "a_hero_display": "Privacy Policy",
-        "a_hero_label": "Updated 3 December 2026",
+        "a_hero_label": "Updated 18 December 2026",
         "chapter_aria_label": "Document text",
         "contact_display": "Let's work together",
         "contact_lead": "For Defence Forces units. Tell us about the mission — we will select a model and prepare a proposal."

@@ -1531,8 +1531,8 @@
 
 `privacy.a_hero_label`
 
-- UA: Оновлено 03.12.2026
-- EN: Updated 3 December 2026
+- UA: Оновлено 18.12.2026
+- EN: Updated 18 December 2026
 
 `privacy.chapter_aria_label`
 
