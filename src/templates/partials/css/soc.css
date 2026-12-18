@@ -1,0 +1,8 @@
+
+.foot-grid .soc{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:row;gap:10px}
+.soc a{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border-subtle);
+  background:var(--surface-1);color:var(--text-secondary);
+  transition:color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease)}
+.soc a:hover{color:var(--carbon-950);background:var(--green-500);border-color:var(--green-500)}
+.soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.soc svg path{fill:currentColor;stroke:none}

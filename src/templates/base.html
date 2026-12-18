@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+{% include "partials/head.html" %}
+{% block css %}{% endblock %}
+</head>
+<body>
+{% include "partials/top.html" %}
+{% block main %}{% endblock %}
+
+{% include "partials/footer.html" %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

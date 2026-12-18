@@ -549,7 +549,7 @@ svg.lucide{width:18px;height:18px;stroke-width:1.5;flex:none}
   .pc .p-info{order:1}
 }
 
-/* обкладинка: коса в полі + зграя */
+/* cover: scythe in the field + flock */
 .pc-scythe .pc-bg img{animation:none;filter:none}
 .pc-scythe .pc-bg::after{background:
   linear-gradient(90deg,rgba(5,7,6,.9) 0%,rgba(5,7,6,.62) 30%,rgba(5,7,6,.08) 54%,rgba(5,7,6,0) 66%),
@@ -573,7 +573,7 @@ svg.lucide{width:18px;height:18px;stroke-width:1.5;flex:none}
   .pc-scythe .pc-bg::after{background:linear-gradient(180deg,rgba(7,8,7,.75) 0,rgba(7,8,7,0) 18vh,rgba(7,8,7,0) 52vh,rgba(7,8,7,.88) 72vh,var(--carbon-950) 86vh)}
   .sc-tag{left:auto;right:-36px}
 }
-/* сцени */
+/* scenes */
 .pc-z15 .pc-bg img{filter:brightness(.72) contrast(1.05)}
 .pc-recon .pc-bg img{filter:brightness(.78) saturate(.85)}
 .pc-relay .p-media img.pc-drone{filter:drop-shadow(0 0 18px rgba(121,204,8,.35)) brightness(1.15)}
@@ -1198,7 +1198,7 @@ function draw(){var M=map();if(!M)return;var W=bg.clientWidth,H=bg.clientHeight;
   for(var j=0;j<P.length;j++){var q=P[j];if(Math.abs(q[0]-p[0])<q[2]+h+4&&Math.abs(q[1]-p[1])<q[2]+h+4)return}
   if(Math.abs(p[0]-dd0[0])<h+44&&Math.abs(p[1]-dd0[1])<h+44)return;
   P.push([p[0],p[1],h,i])});
- // лінії: найближчий сусід, один раз
+ // lines: nearest neighbour, once
  x.lineWidth=1;x.strokeStyle='rgba(232,238,228,.2)';x.beginPath();
  P.forEach(function(p,i){var bj=-1,bd=1e9;P.forEach(function(q,j){if(j!==i){var dd=Math.hypot(p[0]-q[0],p[1]-q[1]);if(dd<bd){bd=dd;bj=j}}});
   if(bj>=0&&bd<190&&(bj>i||Math.hypot(P[bj][0]-p[0],P[bj][1]-p[1])>0)){x.moveTo(p[0],p[1]);x.lineTo(P[bj][0],P[bj][1])}});x.stroke();

@@ -1,0 +1,12 @@
+
+.doc{max-width:74ch}
+.doc h2{margin:48px 0 16px;font:600 22px/1.25 var(--font-display);text-transform:uppercase;letter-spacing:.04em}
+.doc h2:first-child{margin-top:0}
+.doc p,.doc li{color:var(--text-secondary);font-size:16px;line-height:1.7}
+.doc p{margin:0 0 14px}
+.doc ul{margin:0 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.doc a{color:var(--text-primary);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--green-700)}
+.doc a:hover{color:var(--phosphor)}
+.doc-upd{margin:20px 0 8px}
+.a-hero{padding-bottom:40px}
+.a-hero + .chapter{padding-top:48px}

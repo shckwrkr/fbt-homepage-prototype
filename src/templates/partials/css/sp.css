@@ -1,0 +1,24 @@
+
+.sp-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sp-cards li{display:flex;flex-direction:column;gap:14px;padding:32px;border:1px solid var(--border-subtle);background:var(--surface-1)}
+.sp-cards svg{width:26px;height:26px;color:var(--green-700)}
+.sp-cards h3{margin:0;font:600 20px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.04em}
+.sp-cards p{margin:0;color:var(--text-secondary);font-size:16px;line-height:1.6}
+.sp-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--border-subtle)}
+.sp-steps li{display:grid;grid-template-columns:72px minmax(0,22ch) minmax(0,1fr);gap:28px;align-items:baseline;
+  padding:28px 0;border-bottom:1px solid var(--border-subtle)}
+.sp-steps .n{font:500 14px/1 var(--font-mono);color:var(--green-700)}
+.sp-steps h3{margin:0;font:600 18px/1.25 var(--font-display);text-transform:uppercase;letter-spacing:.04em}
+.sp-steps p{margin:0;color:var(--text-secondary);font-size:16px;line-height:1.6;max-width:62ch}
+.sp-always{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
+.sp-always .figure{margin:0 0 12px;font:500 clamp(3rem,6vw,5rem)/1 var(--font-mono);color:var(--green-500)}
+.sp-always h2{margin:0 0 12px}
+.sp-always .lead{margin:0}
+.sp-ch{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;
+  border-left:1px solid var(--border-subtle);padding-left:32px}
+.sp-ch li{display:flex;flex-direction:column;gap:6px}
+.sp-ch a{font:500 18px/1.2 var(--font-body);color:var(--text-primary);transition:color var(--dur-fast) var(--ease)}
+.sp-ch a:hover{color:var(--phosphor)}
+@media (max-width:1000px){.sp-cards{grid-template-columns:minmax(0,1fr)}.sp-always{grid-template-columns:minmax(0,1fr);gap:32px}
+  .sp-ch{border-left:0;padding-left:0;border-top:1px solid var(--border-subtle);padding-top:24px}}
+@media (max-width:720px){.sp-steps li{grid-template-columns:minmax(0,1fr);gap:8px}.sp-steps .n{margin-bottom:4px}.sp-cards li{padding:24px 20px}}

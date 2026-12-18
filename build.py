@@ -37,6 +37,18 @@ PAGES = {
     "terms": ("terms.html", "0.2"),
     "404": ("404.html", None),
 }
+OG_IMAGE = {
+    "index": "og-home.jpg",
+    "about": "og-home.jpg",
+    "support": "og-home.jpg",
+    "privacy": "og-home.jpg",
+    "terms": "og-home.jpg",
+    "zhnets-10": "og-zh10.jpg",
+    "zhnets-15": "og-zh15.jpg",
+    "zhnets-21-sk": "og-zh21sk.jpg",
+    "zhnets-recon": "og-recon.jpg",
+    "zhnets-21-relay": "og-relay.jpg"
+}
 CYRILLIC = re.compile(r"[Ѐ-ӿ]")
 ALLOWED_CYRILLIC = []  # точные подстроки, допустимые в английских страницах
 REF = re.compile(r'(?:href|src|poster)="([^"]+)"|url\(["\']?([^)"\']+)["\']?\)')
@@ -94,8 +106,12 @@ def context(slug, lang):
         alt_href=alt_href(slug, lang),
         alt_locales=[LANGS[code]["locale"] for code in LANGS if code != lang],
         is_model=slug in MODEL_SLUGS,
+        og_image=OG_IMAGE.get(slug, ""),
         u=lambda s: s.format(**S["units"]),
     )
+    index = "" if is404 else "index.html"
+    ctx["home_href"] = "#top" if slug == "index" else ctx["home"] + index
+    ctx["line_href"] = ("" if slug == "index" else ctx["home"] + index) + "#line"
     if slug in MODEL_SLUGS:
         ctx["m"] = models.MODELS.get(slug, {})
         ctx["ml"] = S["model"]

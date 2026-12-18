@@ -1,679 +1,21 @@
-<!doctype html>
-<html lang="uk">
-<head>
-<meta charset="utf-8">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<title>Flying Birds Tech — БпЛА «Жнець»</title>
-<meta name="description" content="Українські ударні та розвідувальні БпЛА «Жнець» для Сил оборони: від 10″ до 21″, дальність до 75 км. Ефективність, доведена в бою.">
-<!-- og -->
-<link rel="canonical" href="https://www.flyingbirds.tech/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Flying Birds Tech">
-<meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Flying Birds Tech — БпЛА «Жнець»">
-<meta property="og:description" content="Українські ударні та розвідувальні БпЛА «Жнець» для Сил оборони: від 10″ до 21″, дальність до 75 км. Ефективність, доведена в бою.">
-<meta property="og:url" content="https://www.flyingbirds.tech/">
-<meta property="og:image" content="https://www.flyingbirds.tech/assets/img/og-home.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Flying Birds Tech — БпЛА «Жнець»">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Flying Birds Tech — БпЛА «Жнець»">
-<meta name="twitter:description" content="Українські ударні та розвідувальні БпЛА «Жнець» для Сил оборони: від 10″ до 21″, дальність до 75 км. Ефективність, доведена в бою.">
-<meta name="twitter:image" content="https://www.flyingbirds.tech/assets/img/og-home.jpg">
-<!-- /og -->
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<style>
-/* Fonts: Tektur (Adam Jagosz, OFL), Geist / Geist Mono (Vercel x Basement Studio, OFL) */
-@font-face{font-family:"Geist";font-weight:400;font-display:swap;src:url(assets/fonts/Geist-Regular.woff2) format("woff2")}
-@font-face{font-family:"Geist";font-weight:500;font-display:swap;src:url(assets/fonts/Geist-Medium.woff2) format("woff2")}
-@font-face{font-family:"Geist";font-weight:600;font-display:swap;src:url(assets/fonts/Geist-SemiBold.woff2) format("woff2")}
-@font-face{font-family:"Geist Mono";font-weight:400;font-display:swap;src:url(assets/fonts/GeistMono-Regular.woff2) format("woff2")}
-@font-face{font-family:"Geist Mono";font-weight:500;font-display:swap;src:url(assets/fonts/GeistMono-Medium.woff2) format("woff2")}
-@font-face{font-family:"Tektur";font-weight:500;font-display:swap;src:url(assets/fonts/Tektur-500-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Tektur";font-weight:500;font-display:swap;src:url(assets/fonts/Tektur-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:"Tektur";font-weight:600;font-display:swap;src:url(assets/fonts/Tektur-600-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Tektur";font-weight:600;font-display:swap;src:url(assets/fonts/Tektur-600-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
-@font-face{font-family:"Tektur";font-weight:600;font-display:swap;src:url(assets/fonts/Tektur-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:"Tektur";font-weight:600;font-display:swap;src:url(assets/fonts/Tektur-600-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
-
-/* Tokens — Flying Birds Tech design system */
-:root{
-  --green-400:#8FD81F;--green-500:#79CC08;--green-600:#62A806;--green-700:#4B8205;
-  --phosphor:#D7FF7C;
-  --carbon-950:#070807;--carbon-900:#0C0E0C;--carbon-850:#121512;--carbon-800:#181C18;--carbon-700:#232823;--carbon-600:#343B34;--carbon-500:#4F574F;--carbon-400:#737B72;--carbon-300:#9DA59C;--carbon-200:#C7CDC6;--carbon-100:#E6EAE5;--carbon-50:#F4F6F3;
-
-  --bg-page:var(--carbon-950);
-  --surface-1:var(--carbon-900);
-  --surface-2:var(--carbon-850);
-  --border-subtle:var(--carbon-700);
-  --border-strong:var(--carbon-600);
-  --text-primary:var(--carbon-100);
-  --text-secondary:var(--carbon-300);
-  --text-muted:var(--carbon-400);
-  --text-accent:var(--green-400);
-  --accent:var(--green-500);--accent-hover:var(--green-400);--accent-press:var(--green-600);
-  --accent-tint:rgba(121,204,8,.12);--accent-line:rgba(121,204,8,.35);
-  --grid-line:rgba(121,204,8,.08);
-  --focus-ring:var(--phosphor);
-  --line-art-filter:none;
-
-  --font-display:"Tektur","Eurostile",system-ui,sans-serif;
-  --font-body:"Geist","Helvetica Neue",Arial,sans-serif;
-  --font-mono:"Geist Mono","SFMono-Regular",Menlo,monospace;
-
-  --ease:cubic-bezier(.2,0,0,1);
-  --dur-fast:120ms;--dur-base:200ms;--dur-slow:360ms;
-  --chamfer-s:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));
-  --chamfer-m:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
-  --chamfer-l:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));
-  --bg-grid:linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/32px 32px;
-
-  --container:1280px;
-  --pad-x:clamp(20px,4vw,32px);
-  --section-y:clamp(96px,12vw,192px);
-  --header-h:68px;
-}
-[data-theme="light"]{
-  --bg-page:var(--carbon-50);
-  --surface-1:#FFFFFF;
-  --surface-2:var(--carbon-100);
-  --border-subtle:var(--carbon-200);
-  --border-strong:var(--carbon-300);
-  --text-primary:var(--carbon-950);
-  --text-secondary:var(--carbon-600);
-  --text-muted:var(--carbon-500);
-  --text-accent:var(--green-700);
-  --accent-hover:var(--green-600);--accent-press:var(--green-700);
-  --accent-tint:rgba(98,168,6,.12);--accent-line:rgba(75,130,5,.4);
-  --grid-line:rgba(12,14,12,.06);
-  --focus-ring:var(--green-700);
-  --phosphor:var(--green-700);
-  --line-art-filter:brightness(.28) saturate(1.4);
-}
-
-/* Base */
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
-html,body{margin:0;background:var(--carbon-950);color:var(--text-primary);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
-html,body{overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-::selection{background:var(--green-500);color:var(--carbon-950)}
-:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
-main:focus{outline:none}
-.skip-link{position:absolute;top:-120px;left:16px;z-index:100;padding:12px 18px;background:var(--green-500);color:var(--carbon-950);font:600 13px/1 var(--font-mono);letter-spacing:.02em;text-transform:uppercase;box-shadow:0 4px 16px rgba(0,0,0,.5);transition:top var(--dur-fast) var(--ease)}
-.skip-link:focus{top:16px}
-main{overflow-x:clip;width:100%;max-width:100%}
-.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--pad-x)}
-.chapter{background:var(--bg-page);color:var(--text-primary);padding:var(--section-y) 0}
-.display{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;line-height:1.02;margin:0}
-.label{font:500 12px/1.3 var(--font-mono);letter-spacing:.02em;color:var(--text-muted)}
-.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.lead{font-size:18px;line-height:1.55;color:var(--text-secondary);max-width:60ch;margin:0}
-svg.lucide{width:18px;height:18px;stroke-width:1.5;flex:none}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;font:500 14px/1 var(--font-body);letter-spacing:0;white-space:nowrap;transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
-.btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--accent);color:var(--carbon-950);clip-path:var(--chamfer-m)}
-.btn-primary:hover{background:var(--accent-hover)}
-.btn-primary:active{background:var(--accent-press)}
-.btn-ghost{border:1px solid var(--border-strong);color:var(--text-primary)}
-.btn-ghost:hover{border-color:var(--accent-line);background:var(--accent-tint)}
-.btn-s{height:40px;padding:0 16px;font-size:13px}
-.text-link{display:inline-flex;align-items:center;gap:8px;font:500 14px/1.3 var(--font-body);color:var(--text-accent);border-bottom:1px solid var(--accent-line);padding-bottom:2px;transition:color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
-.text-link:hover{color:var(--phosphor);border-bottom-color:var(--phosphor)}
-
-/* Header — minimal split nav */
-.site-header{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--header-h);background:rgba(7,8,7,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border-subtle)}
-.site-header .wrap{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
-.brand{display:inline-flex;align-items:center;gap:12px;justify-self:start}
-.brand img{display:block;height:32px;width:auto}.brand img.brand-b{height:40px}.site-footer .brand img.brand-b{height:56px}
-.brand .brand-mark{display:none}
-.nav{display:flex;gap:32px}
-.nav a{font:500 14px/1 var(--font-body);color:var(--text-secondary);padding:8px 0;transition:color var(--dur-fast) var(--ease)}
-.nav a:hover,.nav a[aria-current]{color:var(--text-primary)}
-.mobile-nav a[aria-current]{color:var(--phosphor)}
-.header-actions{justify-self:end;display:flex;align-items:center;gap:20px}
-.header-phone{font:500 13px/1 var(--font-mono);color:var(--text-secondary);transition:color var(--dur-fast) var(--ease)}
-.header-phone:hover{color:var(--phosphor)}
-.menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--border-strong);color:var(--text-primary);cursor:pointer;transition:border-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease)}
-.menu-btn:hover{border-color:var(--accent-line);color:var(--phosphor)}
-.menu-btn .menu-ic-close{display:none}
-.menu-btn[aria-expanded="true"] .menu-ic-open{display:none}
-.menu-btn[aria-expanded="true"] .menu-ic-close{display:block}
-.menu-btn[aria-expanded="true"]{background:var(--surface-2);border-color:var(--accent-line);color:var(--phosphor)}
-.mobile-nav{display:none}
-
-/* Hero — editorial split on one scene */
-.hero{position:relative;min-height:100dvh;background:var(--carbon-950);color:var(--text-primary);display:flex;align-items:center;overflow:hidden;isolation:isolate}
-.hero-media{position:absolute;right:0;bottom:0;width:min(1560px,100vw);z-index:-1}
-.hero-media img{width:100%;height:auto}
-.hero-media::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--carbon-950) 0%,rgba(7,8,7,.85) 18%,rgba(7,8,7,0) 42%),linear-gradient(180deg,var(--carbon-950) 0%,rgba(7,8,7,0) 22%);z-index:1}
-.hero::before{content:"";position:absolute;inset:0;background:var(--bg-grid);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 55%);mask-image:linear-gradient(90deg,#000 0%,transparent 55%);z-index:-1;pointer-events:none}
-.hero .wrap{width:100%;padding-top:calc(var(--header-h) + 48px);padding-bottom:96px}
-.hero-copy{max-width:min(620px,46%)}
-.hero-eyebrow{display:block;margin-bottom:24px}
-.hero h1{font-size:clamp(2.5rem,4.2vw,4.25rem);line-height:1.04}
-.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 .line > span{display:block}
-.hero .lead{margin-top:28px;max-width:46ch}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
-
-/* Bento — four pillars */
-.section-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:64px}
-.section-head h2{font-size:clamp(2rem,3.6vw,3.25rem);max-width:18ch}
-.section-head .lead{justify-self:end;max-width:44ch}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(280px,auto) minmax(280px,auto) auto;grid-auto-rows:auto;grid-auto-flow:dense;gap:16px}
-.tile{position:relative;background:var(--surface-1);border:1px solid var(--border-subtle);padding:28px;display:flex;flex-direction:column;gap:16px;transition:border-color var(--dur-base) var(--ease)}
-.tile:hover{border-color:var(--accent-line)}
-.tile h3{font:600 22px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.05em;margin:0;transition:color var(--dur-base) var(--ease)}
-.tile:hover h3{color:var(--phosphor)}
-.tile p{margin:0;color:var(--text-secondary);font-size:15px;line-height:1.55}
-.tile-a{grid-column:span 4;grid-row:span 2;padding:0;overflow:hidden}
-.tile-b,.tile-c{grid-column:span 2}
-.tile-d{grid-column:span 6;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px}
-.tile-d .support-list li{padding:8px 20px}
-.tile-c{border-top:2px solid var(--green-700)}
-.units-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--border-subtle);border-left:1px solid var(--border-subtle)}
-.unit{display:flex;flex-direction:column;gap:20px;padding:32px 28px;min-height:220px;border-right:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);background:var(--surface-1);transition:border-color var(--dur-base) var(--ease),background-color var(--dur-base) var(--ease)}
-.unit:hover{background:var(--surface-2,var(--surface-1))}
-.unit img{height:72px;width:auto;object-fit:contain;align-self:flex-start}
-.unit span{font:600 17px/1.35 var(--font-body);color:var(--text-primary);text-wrap:balance}
-.unit-total{justify-content:space-between;background:var(--surface-1);border-top:2px solid var(--green-700);margin-top:-1px}
-.unit-total .figure{font:500 clamp(2.5rem,4vw,3.5rem)/1 var(--font-mono);color:var(--green-700);margin:0;font-variant-numeric:tabular-nums}
-.unit-total span{font:400 15px/1.5 var(--font-body);color:var(--text-secondary)}
-.support{margin-top:16px}
-@media (max-width:1080px){.units-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.units-grid{grid-template-columns:minmax(0,1fr)}.unit span{min-width:0}.unit{min-height:0;flex-direction:row;align-items:center;padding:20px}.unit img{height:56px;flex:none}.unit-total{flex-direction:column;align-items:flex-start}}
-
-.feed{position:relative;flex:1;min-height:360px;background:var(--carbon-950);overflow:hidden}
-.feed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(.85)}
-.feed::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(7,8,7,0) 55%,rgba(7,8,7,.7) 100%)}
-.hud{position:absolute;inset:20px;z-index:2;pointer-events:none;
-  background:
-   linear-gradient(var(--phosphor),var(--phosphor)) 0 0/20px 1px no-repeat,
-   linear-gradient(var(--phosphor),var(--phosphor)) 0 0/1px 20px no-repeat,
-   linear-gradient(var(--phosphor),var(--phosphor)) 100% 0/20px 1px no-repeat,
-   linear-gradient(var(--phosphor),var(--phosphor)) 100% 0/1px 20px no-repeat,
-   linear-gradient(var(--phosphor),var(--phosphor)) 0 100%/20px 1px no-repeat,
-   linear-gradient(var(--phosphor),var(--phosphor)) 0 100%/1px 20px no-repeat,
-   linear-gradient(var(--phosphor),var(--phosphor)) 100% 100%/20px 1px no-repeat,
-   linear-gradient(var(--phosphor),var(--phosphor)) 100% 100%/1px 20px no-repeat}
-.feed-meta{position:absolute;left:36px;right:36px;top:32px;z-index:3;display:flex;justify-content:space-between;font:500 12px/1 var(--font-mono);color:#D7FF7C}
-.feed-cross{position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%);z-index:2;background:linear-gradient(#D7FF7C,#D7FF7C) center/1px 100% no-repeat,linear-gradient(#D7FF7C,#D7FF7C) center/100% 1px no-repeat;opacity:.7}
-.tile-a .tile-body{padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
-.tile .figure{font:500 clamp(2.5rem,4vw,3.5rem)/1 var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--text-primary);margin:0}
-.tile .figure.accent{color:var(--green-700)}
-.tile .label{margin-top:auto}
-.units{font:500 12px/1.7 var(--font-mono);color:var(--text-muted)}
-.support-list{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none}
-.support-list li{display:flex;align-items:center;gap:10px;padding:8px 24px;border-left:1px solid var(--border-subtle);font-size:15px;color:var(--text-primary)}
-.support-list li:first-child{border-left:0;padding-left:0}
-.support-list svg{color:var(--text-muted)}
-
-/* Pinned product split */
-.product{background:var(--bg-grid),var(--bg-page);border-top:1px solid var(--border-subtle)}
-.pin-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
-.pin-left{padding-top:8px}
-.pin-left .display{font-size:clamp(2rem,3.4vw,3rem)}
-.drawing{position:relative;aspect-ratio:1/1;max-width:520px;margin:24px 0 0}
-.drawing img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.callout{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--phosphor);background:var(--bg-page);font:500 11px/1 var(--font-mono);color:var(--phosphor);transition:background-color var(--dur-base) var(--ease),color var(--dur-base) var(--ease),opacity var(--dur-base) var(--ease)}
-.callout.dim{opacity:.35}
-.callout.on{background:var(--phosphor);color:var(--carbon-50)}
-.pin-meta{display:flex;justify-content:space-between;align-items:baseline;gap:24px;max-width:520px;padding-top:16px;border-top:1px solid var(--border-strong)}
-.pin-meta .price{font:500 28px/1 var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.pin-right{display:flex;flex-direction:column}
-.step{min-height:68vh;padding:40px 0;border-top:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:20px;opacity:.3;transition:opacity var(--dur-slow) var(--ease)}
-.step:first-child{border-top:0;padding-top:8px}
-.step.active{opacity:1}
-.step-n{font:500 13px/1 var(--font-mono);color:var(--phosphor)}
-.step h3{font:600 clamp(1.5rem,2.4vw,2rem)/1.15 var(--font-display);text-transform:uppercase;letter-spacing:.05em;margin:0}
-.step p{margin:0;font-size:17px;color:var(--text-secondary);max-width:46ch}
-.specs{margin:0;padding:0;list-style:none;max-width:460px}
-.specs li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--border-subtle);font-size:14px}
-.specs li span:first-child{color:var(--text-muted)}
-.specs li span:last-child{font:500 14px var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
-
-/* Horizontal accordion — the line */
-.line-section{border-top:1px solid var(--border-subtle)}
-.acc{display:flex;height:600px;border:1px solid var(--border-subtle);background:var(--surface-1)}
-.acc-item{position:relative;flex:1 1 0;min-width:76px;border-left:1px solid var(--border-subtle);overflow:hidden;cursor:pointer;transition:flex-grow var(--dur-slow) var(--ease),background-color var(--dur-base) var(--ease)}
-.acc-item:first-child{border-left:0}
-.acc-item.open{flex-grow:5;cursor:default;background:var(--bg-grid),var(--surface-1)}
-.acc-item:not(.open):hover{background:var(--surface-2)}
-.acc-tab{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:24px 0;transition:opacity var(--dur-base) var(--ease)}
-.acc-tab .v{writing-mode:vertical-rl;transform:rotate(180deg);font:600 15px/1 var(--font-display);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
-.acc-item.open .acc-tab{opacity:0;pointer-events:none}
-.acc-full{position:absolute;inset:0;padding:32px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;opacity:0;visibility:hidden;transition:opacity var(--dur-base) var(--ease),visibility 0s linear var(--dur-base)}
-.acc-item.open .acc-full{opacity:1;visibility:visible;transition:opacity var(--dur-slow) var(--ease) 160ms,visibility 0s}
-.acc-top{display:flex;justify-content:space-between;gap:16px}
-.acc-img{position:relative;min-height:0}
-.acc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.acc-img img.wire{filter:var(--line-art-filter);opacity:.8}
-.acc-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end}
-.acc-bottom h3{font:600 clamp(1.5rem,2.2vw,2rem)/1.1 var(--font-display);text-transform:uppercase;letter-spacing:.05em;margin:0;white-space:nowrap}
-.acc-bottom .spec{font:500 13px/1.4 var(--font-mono);color:var(--text-muted)}
-.acc-bottom .price{white-space:nowrap;font:500 28px/1 var(--font-mono);font-variant-numeric:tabular-nums;text-align:right}
-.acc-bottom .text-link{justify-self:end}
-.line-foot{display:flex;justify-content:space-between;gap:24px;margin-top:20px}
-
-/* Team — inline images + carousel */
-.team{border-top:1px solid var(--border-subtle)}
-.line-lead{display:flex;flex-direction:column;gap:20px;justify-self:end;max-width:44ch}
-.line-lead .lead{justify-self:auto}
-.line-depth{margin:0;display:flex;flex-direction:column;gap:8px}
-.line-depth .figure{font:500 clamp(2.5rem,4vw,3.5rem)/1 var(--font-mono);color:var(--green-700);font-variant-numeric:tabular-nums}
-.about{border-top:1px solid var(--border-subtle)}
-.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
-.about-photo{margin:0;position:sticky;top:110px}
-.about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0%;clip-path:var(--chamfer-m,var(--chamfer-s))}
-.about-photo figcaption{margin-top:14px;font:400 13px/1.5 var(--font-mono);color:var(--text-muted)}
-.about-text h2{font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.1;margin:16px 0 48px;max-width:22ch}
-.timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--border-subtle)}
-.timeline li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--border-subtle)}
-.t-year{font:500 22px/1.2 var(--font-mono);color:var(--text-secondary)}
-.t-year.accent{color:var(--phosphor)}
-.timeline h3{font:600 20px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px}
-.timeline p{margin:0;color:var(--text-secondary);font-size:16px;line-height:1.55;max-width:48ch}
-.quote{margin:40px 0 0;padding:28px 0 0 28px;border-left:2px solid var(--phosphor)}
-.quote p{margin:0;font:400 clamp(1.125rem,1.5vw,1.375rem)/1.5 var(--font-body);color:var(--text-primary);max-width:52ch}
-.quote footer{margin-top:20px;display:flex;flex-direction:column;gap:6px}
-.quote b{font:600 16px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.05em}
-.about-more{margin-top:32px}
-.mission{margin:40px 0 0;font-size:20px;line-height:1.45;color:var(--text-primary);max-width:40ch;display:flex;flex-direction:column;gap:12px}
-@media (max-width:860px){.about-grid{grid-template-columns:minmax(0,1fr)}.about-photo{position:static;max-width:420px}.line-lead{justify-self:start}}
-@media (max-width:560px){.timeline li{grid-template-columns:minmax(0,1fr);gap:8px}}
-
-.team h2{font-size:clamp(2rem,4.4vw,4rem);line-height:1.12;max-width:20ch}
-.chip{display:inline-block;width:2.1em;height:.82em;vertical-align:-.02em;margin:0 .14em;background-size:cover;background-position:center;clip-path:var(--chamfer-s);filter:grayscale(.35) contrast(1.05)}
-.team .lead{margin-top:32px}
-.carousel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center;margin-top:96px}
-.stage{position:relative;aspect-ratio:4/5;max-width:440px;width:100%;margin-left:48px}
-.stage figure{position:absolute;inset:0;margin:0;overflow:hidden;background:var(--surface-2);transition:transform var(--dur-slow) var(--ease),opacity var(--dur-slow) var(--ease),filter var(--dur-slow) var(--ease)}
-.stage img{width:100%;height:100%;object-fit:cover}
-.stage figure[data-pos="0"]{transform:translate(0,0);z-index:3}
-.stage figure[data-pos="1"]{transform:translate(-28px,-28px) ;z-index:2;opacity:.5;filter:grayscale(1)}
-.stage figure[data-pos="2"]{transform:translate(-56px,-56px);z-index:1;opacity:.25;filter:grayscale(1)}
-.slide-text{display:flex;flex-direction:column;gap:20px;min-height:340px}
-.slide-meta{display:flex;justify-content:space-between;gap:16px}
-.slide-text h3{font:600 clamp(1.5rem,2.6vw,2.25rem)/1.12 var(--font-display);text-transform:uppercase;letter-spacing:.05em;margin:0}
-.slide-text p{margin:0;font-size:17px;color:var(--text-secondary);max-width:44ch}
-.slide-text figcaption{font:400 13px/1.5 var(--font-mono);color:var(--text-muted)}
-.controls{display:flex;gap:8px;margin-top:auto;padding-top:16px}
-.icon-btn{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--border-strong);color:var(--text-primary);transition:border-color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
-.icon-btn:hover{border-color:var(--accent-line);background:var(--accent-tint);color:var(--phosphor)}
-.icon-btn:active{transform:translateY(1px)}
-
-/* Action */
-.cta{position:relative;border-top:1px solid var(--border-subtle);overflow:hidden;isolation:isolate}
-.cta::before{content:"";position:absolute;inset:0;background:var(--bg-grid);z-index:-2}
-.cta-wire{position:absolute;right:-6%;top:50%;width:min(760px,62vw);transform:translateY(-50%);opacity:.22;z-index:-1;pointer-events:none}
-.cta h2{font-size:clamp(2.25rem,5.6vw,5.75rem);line-height:1.02;max-width:17ch}
-.cta .lead{margin-top:40px;max-width:48ch}
-.cta-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-top:64px}
-.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--border-strong)}
-.contacts > div{padding:20px 0;border-bottom:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:8px}
-.contacts > div:nth-child(odd){padding-right:24px}
-.contacts a,.contacts span.v{font:500 16px/1.3 var(--font-mono);color:var(--text-primary);transition:color var(--dur-fast) var(--ease)}
-.contacts a:hover{color:var(--phosphor)}
-.cta-row{align-items:start}
-.cta-card{position:relative;background:rgba(14,16,14,.82);backdrop-filter:blur(6px);border:1px solid var(--border-strong);padding:32px;clip-path:var(--chamfer-m)}
-.cta-card .contacts{margin-top:0;grid-template-columns:minmax(0,1fr)}
-.cta-card .contacts > div{padding-right:0;flex-direction:row;justify-content:space-between;align-items:baseline;gap:16px}
-.cc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-@media (max-width:560px){.cta-card{padding:24px 20px}.cta-card .contacts > div{flex-direction:column;gap:6px}.cc-actions .btn{flex:1 1 100%}}
-.lf-head{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
-.lf-head h3{font:600 22px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.05em;margin:0}
-
-
-.site-footer{background:var(--carbon-950);border-top:1px solid var(--border-subtle);padding:64px 0 40px;color:var(--text-primary)}
-.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:32px}
-.foot-grid h4{font:500 12px/1.3 var(--font-mono);color:var(--text-muted);margin:0 0 16px;font-weight:500}
-.foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.foot-grid a{font-size:14px;color:var(--text-secondary);transition:color var(--dur-fast) var(--ease)}
-.foot-grid a:hover{color:var(--phosphor)}
-.foot-legal{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:64px;padding-top:24px;border-top:1px solid var(--border-subtle);font:400 12px/1.6 var(--font-mono);color:var(--text-muted)}
-
-/* Responsive */
-@media (max-width:1080px){
-  .nav{display:none}
-  .header-phone{display:none}
-  .site-header .wrap{grid-template-columns:1fr auto}
-  .menu-btn{display:inline-flex}
-  .header-actions .btn{display:none}
-  .mobile-nav{position:fixed;top:var(--header-h);left:0;right:0;z-index:49;background:rgba(7,8,7,.96);border-bottom:1px solid var(--border-subtle);padding:8px var(--pad-x) 24px;flex-direction:column}
-  .mobile-nav.open{display:flex}
-  .mobile-nav a{padding:16px 0;border-bottom:1px solid var(--border-subtle);font-size:16px;color:var(--text-primary)}
-  .mobile-nav .btn{margin-top:20px;border-bottom:0}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bento{grid-template-rows:none;grid-auto-rows:auto}
-  .tile-a,.tile-d{grid-column:span 2}
-
-  .tile-a{grid-row:auto}
-  .tile-b,.tile-c{grid-column:span 1}
-  .acc{height:auto;flex-direction:column}
-  .acc-item{flex:none;border-left:0;border-top:1px solid var(--border-subtle);cursor:default;background:var(--surface-1)}
-  .acc-item:first-child{border-top:0}
-  .acc-item.open{background:var(--surface-1)}
-  .acc-tab{display:none}
-  .acc-full{position:relative;opacity:1;visibility:visible;grid-template-columns:160px minmax(0,1fr);grid-template-rows:auto auto;padding:24px}
-  .acc-top{grid-column:1/-1}
-  .acc-img{height:140px}
-  .acc-bottom{grid-template-columns:minmax(0,1fr)}
-  .acc-bottom .price,.acc-bottom .text-link{text-align:left;justify-self:start}
-  .acc-bottom h3{white-space:normal}
-}
-@media (max-width:860px){
-  .hero{align-items:flex-start}
-  .hero-media{position:relative;width:100%;margin-top:0;order:2}
-  .hero .wrap{order:1}
-  .hero-media::before{background:linear-gradient(180deg,var(--carbon-950) 0%,rgba(7,8,7,0) 30%)}
-  .hero{flex-direction:column;justify-content:flex-start}
-  .hero .wrap{padding-bottom:24px}
-  .hero-copy{max-width:100%}
-  .hero::before{-webkit-mask-image:none;mask-image:none;opacity:.6}
-  .section-head,.pin-grid,.carousel,.cta-row{grid-template-columns:minmax(0,1fr)}
-  .section-head .lead{justify-self:start}
-  .step{min-height:auto;opacity:1}
-  .tile-a .tile-body{grid-template-columns:minmax(0,1fr)}
-  .stage{margin-left:56px;max-width:360px}
-  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .chip{display:none}
-}
-@media (max-width:560px){
-  .bento{grid-template-columns:minmax(0,1fr)}
-  .tile-a,.tile-b,.tile-c,.tile-d{grid-column:auto}
-  .feed{min-height:260px}
-  .feed-meta span:last-child{display:none}
-  .acc-full{grid-template-columns:minmax(0,1fr)}
-  .contacts{grid-template-columns:minmax(0,1fr)}
-  .contacts > div:nth-child(odd){padding-right:0}
-  .support-list li{border-left:0;padding-left:0;width:100%}
-  .hero-ctas .btn{width:100%}
-  .brand .brand-full{display:none}
-  .brand .brand-mark{display:block}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:0s!important}
-}
-
-/* Proof — combat footage */
-
-@media (max-width:900px){
-  .section-head{gap:20px;margin-bottom:40px}
-  .section-head .lead{justify-self:start}
-}
-</style>
-<style>
-.support-sec{padding:clamp(64px,8vw,112px) 0}
-.support-sec .section-head{margin-bottom:40px}
-.support-sec .stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--border-strong)}
-.sup-stage{display:flex;flex-direction:column;gap:12px;padding:24px 28px 24px 0}
-.sup-stage + .sup-stage{padding-left:28px;border-left:1px solid var(--border-subtle)}
-.sup-stage .n{font:500 12px/1 var(--font-mono);color:var(--text-muted)}
-.sup-stage svg{width:24px;height:24px;color:var(--text-accent)}
-.sup-stage h3{font:600 20px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.05em;margin:0}
-.sup-stage p{margin:0;color:var(--text-secondary);font-size:15px;line-height:1.5;max-width:34ch}
-@media (max-width:860px){.support-sec .stages{grid-template-columns:minmax(0,1fr)}.sup-stage,.sup-stage + .sup-stage{padding:20px 0;border-left:0}.sup-stage + .sup-stage{border-top:1px solid var(--border-subtle)}}
-</style>
-<style>
-.hc .wrap{padding-bottom:48px}
-.hc{min-height:100dvh;display:flex;align-items:center;position:relative;overflow:hidden;isolation:isolate}.hc > .wrap{position:relative;z-index:1}.hc-bg{position:absolute;inset:0;z-index:0;pointer-events:none}.hc-bg img{position:absolute;max-width:none;right:0;top:var(--header-h,68px);width:min(60vw,1000px);height:auto;opacity:.7;filter:contrast(1.08);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(0deg,transparent 0%,#000 25%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(0deg,transparent 0%,#000 25%);mask-composite:intersect}.hc-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--carbon-950) 0%,var(--carbon-950) 36%,rgba(7,8,7,0) 62%),linear-gradient(0deg,var(--carbon-950) 0%,var(--carbon-950) 40%,rgba(7,8,7,0) 62%),linear-gradient(180deg,var(--carbon-950) 0%,rgba(10,11,10,0) 16%)}
-.hc-head{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:40px;max-width:760px}
-.hc-note{display:block;margin-top:12px;color:var(--carbon-300)}
-.hc-title{font-size:clamp(3rem,5.6vw,5.8rem)!important;line-height:.95!important;letter-spacing:.01em;white-space:nowrap}
-.hc-side{display:flex;align-items:center;gap:32px;margin-top:22px}.hc-side .lead{max-width:30ch;margin:0}
-.hc .hero-ctas{margin-top:0;flex:none}
-.hc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.hc-tile{position:relative;display:flex;flex-direction:column;padding:16px 16px 18px;min-height:340px;background:rgba(14,16,14,.78);border:1px solid var(--carbon-700);color:var(--carbon-100);text-decoration:none;overflow:hidden;
-  background-image:linear-gradient(rgba(121,204,8,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(121,204,8,.06) 1px,transparent 1px);background-size:24px 24px;
-  transition:border-color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease)}
-.hc-n{color:var(--carbon-400)}
-.hc-img{flex:1;display:grid;place-items:center;margin:8px -6px 14px;min-height:170px}
-.hc-img img{width:100%;max-height:190px;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55)) brightness(1.18)}
-.hc-img img.wire{filter:none;width:86%}
-.hc-kind{color:var(--carbon-300)}
-.hc-tile b{font:600 clamp(16px,1.35vw,21px)/1.1 var(--font-display);text-transform:uppercase;letter-spacing:.04em;margin-top:6px;white-space:nowrap}
-.hc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px}
-.hc-spec{font:500 13px/1.3 var(--font-mono);color:var(--green-400);margin:0;white-space:nowrap}
-.hc-go{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--carbon-600);color:var(--carbon-300);transition:color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
-.hc-go svg{width:15px;height:15px}
-.hc-tile:hover{border-color:var(--green-600);background-color:rgba(20,24,20,.92)}
-.hc-tile b{transition:color var(--dur-fast) var(--ease)}
-.hc-tile:hover b{color:var(--phosphor)}
-.hx-moon .hc-tile:hover b{color:var(--green-700)}
-.hc-tile:hover .hc-go{background:var(--green-500);border-color:var(--green-500);color:var(--carbon-950)}
-.hc-tile:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
-@media (max-width:1100px){.hc-tile{padding:14px 12px 16px}.hc-tile b{font-size:16px}.hc-spec{font-size:12px}}
-@media (max-width:900px){
-  .hc{align-items:flex-start}
-  .hc-bg img{width:135vw;right:-22vw;top:var(--header-h,64px);opacity:.8;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%),linear-gradient(0deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%),linear-gradient(0deg,transparent 0%,#000 45%)}
-  .hc-bg::after{background:linear-gradient(0deg,var(--carbon-950) 0%,var(--carbon-950) 62%,rgba(7,8,7,0) 80%)}
-  .hc .wrap{padding-top:calc(var(--header-h,64px) + 170px)!important}
-  .hc .wrap{padding-top:calc(var(--header-h) + 20px);padding-bottom:28px}
-  .hc-head{margin-bottom:22px}.hc-side{flex-direction:column;align-items:stretch;gap:16px;margin-top:14px}
-  .hc-title{font-size:clamp(2.6rem,12.5vw,4rem)!important;white-space:normal}
-  .hc .hero-ctas{margin-top:16px}
-  .hc-grid{grid-template-columns:repeat(5,72vw);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter,20px) * -1);padding-inline:var(--gutter,20px);scroll-padding-inline:var(--gutter,20px);scrollbar-width:none;overscroll-behavior-x:contain}
-  .hc-grid::-webkit-scrollbar{display:none}
-  .hc-tile{scroll-snap-align:start;min-height:300px}
-}
-
-.hx .hc-bg::after{z-index:2;background:
-  linear-gradient(90deg,rgba(7,8,7,.94) 0%,rgba(7,8,7,.72) 28%,rgba(7,8,7,.18) 52%,rgba(7,8,7,0) 66%),
-  linear-gradient(0deg,rgba(7,8,7,.96) 0%,rgba(7,8,7,.6) 26%,rgba(7,8,7,0) 50%),
-  linear-gradient(180deg,rgba(7,8,7,.85) 0%,rgba(7,8,7,0) 18%)}
-.hx-media{position:absolute;right:0;top:0;width:max(100%,calc(2 * max(100dvh,920px)));aspect-ratio:2/1;z-index:1}
-.hx .hc-bg .hx-media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;top:0;right:0;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none}
-.hx .hc-tile{background-color:rgba(10,12,10,.58);border-color:rgba(230,234,229,.09);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
-.hx .hc-tile:hover{background-color:rgba(14,17,14,.8);border-color:var(--green-600)}
-.hx-mark{position:absolute;z-index:3;width:0;height:0}
-.hx-box{position:absolute;left:-22px;top:-22px;width:44px;height:44px;
-  background:linear-gradient(var(--phosphor),var(--phosphor)) 0 0/10px 2px,linear-gradient(var(--phosphor),var(--phosphor)) 0 0/2px 10px,
-  linear-gradient(var(--phosphor),var(--phosphor)) 100% 0/10px 2px,linear-gradient(var(--phosphor),var(--phosphor)) 100% 0/2px 10px,
-  linear-gradient(var(--phosphor),var(--phosphor)) 0 100%/10px 2px,linear-gradient(var(--phosphor),var(--phosphor)) 0 100%/2px 10px,
-  linear-gradient(var(--phosphor),var(--phosphor)) 100% 100%/10px 2px,linear-gradient(var(--phosphor),var(--phosphor)) 100% 100%/2px 10px;
-  background-repeat:no-repeat;animation:hx-lock 3.2s ease-in-out infinite}
-@keyframes hx-lock{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.55}}
-.hx-tag{position:absolute;left:30px;top:-30px;white-space:nowrap;font:600 12px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--carbon-950);background:var(--phosphor);padding:5px 7px}
-.hx-tag::before{content:"";position:absolute;left:-10px;bottom:-9px;width:14px;height:1px;background:var(--phosphor);transform:rotate(-45deg);transform-origin:right}
-@media (prefers-reduced-motion:reduce){.hx .hc-bg .hx-media img,.hx-box{animation:none}}
-@media (max-width:900px){
-  .hx-media{width:auto;height:66vh;left:calc(50% - var(--fx,.72) * 132vh);right:auto}
-  .hx .hc-bg::after{background:linear-gradient(180deg,rgba(7,8,7,.7) 0,rgba(7,8,7,0) 14vh,rgba(7,8,7,0) 34vh,rgba(7,8,7,.85) 52vh,var(--carbon-950) 64vh)}
-  .hx .wrap{padding-top:calc(var(--header-h,64px) + 30vh)!important}
-  .hx-tag{font-size:10px;left:auto;right:30px}.hx-tag::before{display:none}
-}
-
-.hx-moon{--fx:.8}
-.hx-moon .hc-bg{background:#05080b}
-.hx-drone{position:absolute;left:84%;top:33%;width:4.4%;aspect-ratio:1;z-index:2;transform:translate(-50%,-50%)}
-.hx .hc-bg .hx-media .hx-drone img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:none;opacity:.95;
-  transform:perspective(420px) rotateX(64deg) rotateZ(-12deg);filter:brightness(0) drop-shadow(0 0 1.5px rgba(170,200,225,.45))}
-.hx-drone i{position:absolute;left:50%;top:46%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#8CFF45;box-shadow:0 0 6px 2px rgba(140,255,69,.65);animation:hx-blink 1.8s steps(1) infinite}
-@keyframes hx-blink{0%,72%{opacity:1}73%,100%{opacity:.2}}
-@media (prefers-reduced-motion:reduce){.hx-drone,.hx-drone i{animation:none}}
-@media (max-width:900px){.hx-drone{width:5.2%}}
-
-.hx-moon .hc-tile{color:var(--carbon-950);border-color:rgba(255,255,255,.6);
-  background-image:linear-gradient(rgba(7,8,7,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(7,8,7,.05) 1px,transparent 1px)}
-.hx-moon .hc-n{color:var(--carbon-400)}
-.hx-moon .hc-img img{filter:drop-shadow(0 16px 14px rgba(7,8,7,.22))}
-.hx-moon .hc-img img.wire{filter:brightness(.32) saturate(2.4) contrast(1.4)}
-.hx-moon .hc-kind{color:var(--carbon-500)}
-.hx-moon .hc-spec{color:var(--green-700)}
-.hx-moon .hc-go{border-color:var(--carbon-200);color:var(--carbon-500)}
-.hx-moon .hc-tile:hover{border-color:var(--green-500);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
-
-.hx-moon .hc-tile{background-color:#F4F6F3;-webkit-backdrop-filter:none;backdrop-filter:none}
-.hx-moon .hc-tile:hover{background-color:#fff}
-
-.hc-brand{display:none}
-@media (max-width:900px){
-  .hc-brand{display:block;margin:0 0 12px;letter-spacing:.16em;color:var(--phosphor);text-transform:uppercase;font-size:11px}
-}
-</style>
-<style id="cmp-css">
-.cmp{border:1px solid var(--border-subtle);background:var(--surface-1);overflow-x:auto;-webkit-overflow-scrolling:touch}
-.cmp-t{width:100%;min-width:980px;border-collapse:collapse;font:400 15px/1.35 var(--font-body);color:var(--text-primary)}
-.cmp-t thead th{font:500 12px/1.3 var(--font-mono);color:var(--text-muted);text-align:left;padding:16px 20px;border-bottom:1px solid var(--border-strong);white-space:nowrap;letter-spacing:.02em}
-.cmp-t td,.cmp-t tbody th{padding:14px 20px;border-top:1px solid var(--border-subtle);text-align:left;vertical-align:middle}
-.cmp-t tbody tr:first-child td,.cmp-t tbody tr:first-child th{border-top:0}
-.cmp-m{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
-.cmp-m img{width:64px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 6px rgba(7,8,7,.18))}
-.cmp-m img.wire{filter:brightness(.32) saturate(2.4) contrast(1.4)}
-.cmp-m span{font:600 16px/1.15 var(--font-display);text-transform:uppercase;letter-spacing:.03em}
-.cmp-num{font:500 15px/1.35 var(--font-mono);white-space:nowrap;font-variant-numeric:tabular-nums}
-.cmp-t tbody td:nth-child(3){color:var(--green-700)}
-.cmp-t tbody td:nth-child(2),.cmp-t tbody td:nth-child(7){white-space:nowrap}
-.cmp-go{width:56px}
-.cmp-go a{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--border-strong);color:var(--text-secondary);transition:color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
-.cmp-go svg{width:16px;height:16px}
-.cmp-t tbody tr{transition:background-color var(--dur-fast) var(--ease)}
-.cmp-t tbody tr:hover{background:var(--surface-2)}
-.cmp-t tbody tr:hover .cmp-go a{background:var(--green-500);border-color:var(--green-500);color:var(--carbon-950)}
-.cmp-m:hover span{color:var(--green-700)}
-.cmp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cmp-hint{display:none;align-items:center;gap:8px;margin:0 0 12px;font:500 12px/1.3 var(--font-mono);color:var(--text-muted)}
-.cmp-hint svg{width:15px;height:15px;flex:none}
-@media (max-width:900px){
-  .cmp-hint{display:flex}
-  .cmp{margin-inline:calc(var(--gutter,20px) * -1);border-inline:0}
-  .cmp-t{min-width:860px;font-size:14px}
-  .cmp-t thead th:first-child,.cmp-t tbody th{position:sticky;left:0;z-index:1;background:var(--surface-1);box-shadow:2px 0 8px rgba(0,0,0,.15),1px 0 0 var(--border-subtle)}
-  .cmp-t tbody tr:hover th{background:var(--surface-2)}
-  .cmp-m img{display:none}.cmp-m span{font-size:12px;display:block;width:112px}.cmp-t tbody th,.cmp-t thead th:first-child{padding-inline:16px 12px}
-}
-</style>
-<style id="topbar-css">
-:root{--header-h:104px;--tb-h:36px}
-.site-top{position:fixed;inset:0 0 auto 0;z-index:50}
-.topbar{height:var(--tb-h);display:flex;align-items:center;overflow:hidden;background:var(--carbon-900);
-  border-bottom:1px solid var(--border-subtle);transition:height .28s var(--ease),border-color .28s var(--ease),visibility .28s var(--ease)}
-.topbar .wrap{display:flex;align-items:center;gap:16px;width:100%}
-.tb-ua{display:inline-flex;align-items:center;gap:8px}
-.tb-ua b{font:500 11px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-primary)}
-.tb-right{margin-left:auto;display:flex;gap:24px}
-.tb-right a{font:400 12px/1 var(--font-mono);color:var(--text-muted);transition:color var(--dur-fast) var(--ease)}
-.tb-right a:hover{color:var(--phosphor)}
-.site-header{position:static;height:68px}
-.ua-flag{width:16px;height:11px;flex:none;border-radius:1px;background:linear-gradient(180deg,#0057B7 0 50%,#FFD700 50% 100%);box-shadow:0 0 0 1px rgba(230,234,229,.14)}
-html.hdr-sc{--header-h:68px;--tb-h:0px}
-html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
-@media (max-width:900px){:root{--header-h:100px;--tb-h:32px}.tb-right a[href^="mailto"]{display:none}.tb-right{gap:0}}
-@media (prefers-reduced-motion:reduce){.topbar{transition:none}}
-</style>
-<style id="soc-css">
-.foot-grid .soc{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:row;gap:10px}
-.soc a{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border-subtle);
-  background:var(--surface-1);color:var(--text-secondary);
-  transition:color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease)}
-.soc a:hover{color:var(--carbon-950);background:var(--green-500);border-color:var(--green-500)}
-.soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
-.soc svg path{fill:currentColor;stroke:none}
-</style>
-<style id="pv-css">
-.pv{position:relative}
-.pv-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
-.pv-track::-webkit-scrollbar{display:none}
-.pv-card{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;flex:0 0 calc((100% - 48px)/4)}
-.pv-media{position:relative;aspect-ratio:9/16;overflow:hidden;border:1px solid var(--border-subtle);background:var(--surface-1)}
-.pv-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
-.pv-card.ready video,.pv-media video[poster]{opacity:1}
-.pv-ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;
-  font:500 12px/1.4 var(--font-mono);color:var(--text-muted);padding:0 16px 58px;align-content:end}
-.pv-ph b{font-weight:500;color:var(--phosphor)}
-.pv-card.ready .pv-ph{display:none}
-.pv-play{position:absolute;z-index:2;display:grid;place-items:center;border:1px solid rgba(230,234,229,.2);
-  background:rgba(7,8,7,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--text-primary);cursor:pointer;
-  transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
-.pv-play{left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px}
-.pv-play:hover{background:var(--green-500);border-color:var(--green-500);color:var(--carbon-950)}
-.pv-play svg{width:20px;height:20px}
-.pv-card.playing .pv-play{opacity:0;pointer-events:none}
-.pv-card.loading .pv-play svg{animation:pv-spin .8s linear infinite}
-@keyframes pv-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.pv-media:hover .pv-play,.pv-card.playing .pv-media:hover .pv-play{opacity:1;pointer-events:auto}
-.pv-tag{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 24px);padding:7px 11px;
-  background:rgba(7,8,7,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(230,234,229,.14);
-  font:500 11px/1.25 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-primary)}
-.pv-card figcaption{color:var(--text-muted)}
-.pv-bar{margin-top:28px;height:1px;background:var(--border-subtle);position:relative}
-.pv-progress{position:absolute;left:0;top:-1px;height:3px;background:var(--green-500);width:25%;
-  transition:width .2s var(--ease),left .2s var(--ease)}
-.pv-nav{position:absolute;right:0;bottom:-18px;display:flex;gap:8px}
-.pv-arrow{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border-subtle);
-  background:var(--surface-1);color:var(--text-secondary);cursor:pointer;
-  transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
-.pv-arrow:hover:not(:disabled){background:var(--green-500);border-color:var(--green-500);color:var(--carbon-950)}
-.pv-arrow:disabled{opacity:.35;cursor:default}
-.pv-arrow svg{width:17px;height:17px}
-@media (max-width:1100px){.pv-card{flex-basis:calc((100% - 32px)/3)}}
-@media (max-width:860px){.pv-card{flex-basis:calc((100% - 16px)/2)}.pv-nav{display:none}}
-@media (max-width:560px){.pv-card{flex-basis:78%}}
-@media (prefers-reduced-motion:reduce){.pv-track{scroll-behavior:auto}}
-</style>
-<style id="ts-css">
-.lf-ts{margin:20px 0 0;min-height:65px}
-.lf-consent{margin:14px 0 0;font:400 13px/1.6 var(--font-body);color:var(--text-muted);max-width:52ch}
-.lf-consent a{color:var(--text-secondary);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--green-700)}
-.lf-consent a:hover{color:var(--phosphor)}
-</style>
-<style id="fd-css">
-.foot-docs{display:flex;gap:24px;flex-wrap:wrap}
-.foot-docs a{color:var(--text-muted);transition:color var(--dur-fast) var(--ease)}
-.foot-docs a:hover{color:var(--phosphor)}
-</style>
-</head>
-<body>
-<a href="#top" class="skip-link">Перейти до основного вмісту</a>
-
-<div class="site-top">
-<div class="topbar">
-  <div class="wrap">
-    <span class="tb-ua"><span class="ua-flag" aria-hidden="true"></span><b>Вироблено в Україні</b></span>
-    <span class="tb-right"><a href="mailto:flyingbirds.sales@gmail.com">flyingbirds.sales@gmail.com</a><a href="tel:+380734193736">+380 73 419 3736</a></span>
-  </div>
-</div>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Flying Birds Tech — на початок">
-      <img class="brand-full brand-b" src="assets/img/fbt-logo-b-on-dark.svg" alt="" width="100" height="40"><img class="brand-mark" src="assets/img/logo-mark.png" alt="" width="32" height="33">
-    </a>
-    <nav class="nav" aria-label="Основна навігація">
-      <a href="#line">Лінійка</a>
-      <a href="about.html">Про нас</a>
-      <a href="support.html">Підтримка</a>
-      <a href="#contact">Контакти</a>
-    </nav>
-    <div class="header-actions">
-      <a class="btn btn-primary btn-s" href="#contact">Зв'язатися</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Меню"><svg class="menu-ic-open" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="menu-ic-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-  </div>
-</header>
-</div>
-<nav class="mobile-nav" id="mobile-nav" aria-label="Мобільна навігація">
-  <a href="#line">Лінійка</a>
-  <a href="about.html">Про нас</a>
-  <a href="support.html">Підтримка</a>
-  <a href="#contact">Контакти</a>
-  <a class="btn btn-primary" href="#contact">Зв'язатися</a>
-</nav>
-
+{% extends "base.html" %}
+{% block css %}
+<style>{% include "partials/css/base.css" %}</style>
+<style>{% include "partials/css/index-1.css" %}</style>
+<style>{% include "partials/css/index-2.css" %}</style>
+<style id="cmp-css">{% include "partials/css/cmp.css" %}</style>
+<style id="topbar-css">{% include "partials/css/topbar.css" %}</style>
+<style id="soc-css">{% include "partials/css/soc.css" %}</style>
+<style id="pv-css">{% include "partials/css/pv.css" %}</style>
+<style id="ts-css">{% include "partials/css/ts.css" %}</style>
+<style id="fd-css">{% include "partials/css/fd.css" %}</style>
+{% endblock %}
+{% block main %}
 <main id="top" tabindex="-1">
 
   <!-- Attention -->
   <section class="hero hc hx hx-moon" aria-labelledby="hero-title">
-    <div class="hc-bg" aria-hidden="true"><div class="hx-media"><img src="assets/img/hero-moon.webp" srcset="assets/img/hero-moon-1200.webp 1200w, assets/img/hero-moon.webp 2048w" sizes="(max-width:900px) 130vh, 130vw" alt="" fetchpriority="high"><span class="hx-drone"><img src="assets/img/zh10.webp" alt=""><i></i></span></div></div>
+    <div class="hc-bg" aria-hidden="true"><div class="hx-media"><img src="{{ root }}assets/img/hero-moon.webp" srcset="{{ root }}assets/img/hero-moon-1200.webp 1200w, {{ root }}assets/img/hero-moon.webp 2048w" sizes="(max-width:900px) 130vh, 130vw" alt="" fetchpriority="high"><span class="hx-drone"><img src="{{ root }}assets/img/zh10.webp" alt=""><i></i></span></div></div>
     <div class="wrap">
       <div class="hc-head">
         <div>
@@ -685,7 +27,7 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
           <div class="hero-ctas" data-hero><a class="btn btn-primary" href="#contact">Зв'язатися <i data-lucide="arrow-right"></i></a></div>
         </div>
       </div>
-      <div class="hc-grid" data-hero><a class="hc-tile" href="zhnets-10.html"><span class="hc-n label">01</span><span class="hc-img"><img src="assets/img/zh10.webp" alt="Жнець 10 Ascent" fetchpriority="high"></span><span class="hc-kind label">Ударний FPV · 10″</span><b>Жнець 10</b><div class="hc-foot"><span class="hc-spec">50 км · 40 хв</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="zhnets-15.html"><span class="hc-n label">02</span><span class="hc-img"><img src="assets/img/zh15.webp" alt="Жнець 15 Ascent" fetchpriority="high"></span><span class="hc-kind label">Ударний FPV · 15″</span><b>Жнець 15</b><div class="hc-foot"><span class="hc-spec">50 км · до 5 кг</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="zhnets-21-sk.html"><span class="hc-n label">03</span><span class="hc-img"><img src="assets/img/zh21sk.webp" alt="Жнець 21 SK" loading="lazy"></span><span class="hc-kind label">Ударна платформа · 21″</span><b>Жнець 21 SK</b><div class="hc-foot"><span class="hc-spec">75 км · Starlink</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="zhnets-recon.html"><span class="hc-n label">04</span><span class="hc-img"><img src="assets/img/zhrecon.webp" alt="Розвідувальний «Жнець»" loading="lazy"></span><span class="hc-kind label">Розвідка · 21″</span><b>Розвідник</b><div class="hc-foot"><span class="hc-spec">75 км · оптика 30x</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="zhnets-21-relay.html"><span class="hc-n label">05</span><span class="hc-img"><img src="assets/img/wireframe.webp" alt="Ретранслятор «Жнець 21»" loading="lazy" class="wire"></span><span class="hc-kind label">Ретранслятор · 21″</span><b>Ретранслятор</b><div class="hc-foot"><span class="hc-spec">75 км · антена HORN</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a></div>
+      <div class="hc-grid" data-hero><a class="hc-tile" href="{{ home }}zhnets-10.html"><span class="hc-n label">01</span><span class="hc-img"><img src="{{ root }}assets/img/zh10.webp" alt="Жнець 10 Ascent" fetchpriority="high"></span><span class="hc-kind label">Ударний FPV · 10″</span><b>Жнець 10</b><div class="hc-foot"><span class="hc-spec">50 км · 40 хв</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="{{ home }}zhnets-15.html"><span class="hc-n label">02</span><span class="hc-img"><img src="{{ root }}assets/img/zh15.webp" alt="Жнець 15 Ascent" fetchpriority="high"></span><span class="hc-kind label">Ударний FPV · 15″</span><b>Жнець 15</b><div class="hc-foot"><span class="hc-spec">50 км · до 5 кг</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="{{ home }}zhnets-21-sk.html"><span class="hc-n label">03</span><span class="hc-img"><img src="{{ root }}assets/img/zh21sk.webp" alt="Жнець 21 SK" loading="lazy"></span><span class="hc-kind label">Ударна платформа · 21″</span><b>Жнець 21 SK</b><div class="hc-foot"><span class="hc-spec">75 км · Starlink</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="{{ home }}zhnets-recon.html"><span class="hc-n label">04</span><span class="hc-img"><img src="{{ root }}assets/img/zhrecon.webp" alt="Розвідувальний «Жнець»" loading="lazy"></span><span class="hc-kind label">Розвідка · 21″</span><b>Розвідник</b><div class="hc-foot"><span class="hc-spec">75 км · оптика 30x</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a><a class="hc-tile" href="{{ home }}zhnets-21-relay.html"><span class="hc-n label">05</span><span class="hc-img"><img src="{{ root }}assets/img/wireframe.webp" alt="Ретранслятор «Жнець 21»" loading="lazy" class="wire"></span><span class="hc-kind label">Ретранслятор · 21″</span><b>Ретранслятор</b><div class="hc-foot"><span class="hc-spec">75 км · антена HORN</span><span class="hc-go"><i data-lucide="arrow-right"></i></span></div></a></div>
     </div>
   </section>
 
@@ -698,13 +40,13 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
       </div>
 
       <ul class="units-grid" role="list">
-          <li class="unit" data-reveal><img src="assets/img/units/72_ombr.png" alt="" width="60" height="72" loading="lazy"><span>72-га окрема механізована бригада імені Чорних Запорожців</span></li>
-          <li class="unit" data-reveal><img src="assets/img/units/astur.png" alt="" width="60" height="72" loading="lazy"><span>420-й окремий полк безпілотних систем ASTUR</span></li>
-          <li class="unit" data-reveal><img src="assets/img/units/skelia.png" alt="" width="60" height="72" loading="lazy"><span>425-й окремий штурмовий полк «Скеля»</span></li>
-          <li class="unit" data-reveal><img src="assets/img/units/khartiia.png" alt="" width="60" height="72" loading="lazy"><span>13-та бригада оперативного призначення «Хартія»</span></li>
-          <li class="unit" data-reveal><img src="assets/img/units/materyk.png" alt="" width="60" height="72" loading="lazy"><span>БТГр «Материк»</span></li>
-          <li class="unit" data-reveal><img src="assets/img/units/16_ak.png" alt="" width="60" height="72" loading="lazy"><span>16-й армійський корпус</span></li>
-          <li class="unit" data-reveal><img src="assets/img/units/ngu.png" alt="" width="60" height="72" loading="lazy"><span>Національна гвардія України</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/72_ombr.png" alt="" width="60" height="72" loading="lazy"><span>72-га окрема механізована бригада імені Чорних Запорожців</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/astur.png" alt="" width="60" height="72" loading="lazy"><span>420-й окремий полк безпілотних систем ASTUR</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/skelia.png" alt="" width="60" height="72" loading="lazy"><span>425-й окремий штурмовий полк «Скеля»</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/khartiia.png" alt="" width="60" height="72" loading="lazy"><span>13-та бригада оперативного призначення «Хартія»</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/materyk.png" alt="" width="60" height="72" loading="lazy"><span>БТГр «Материк»</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/16_ak.png" alt="" width="60" height="72" loading="lazy"><span>16-й армійський корпус</span></li>
+          <li class="unit" data-reveal><img src="{{ root }}assets/img/units/ngu.png" alt="" width="60" height="72" loading="lazy"><span>Національна гвардія України</span></li>
           <li class="unit unit-total" data-reveal><p class="figure">60 000+</p><span>дронів передано в&nbsp;Сили оборони України</span></li>
       </ul>
     </div>
@@ -719,8 +61,8 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
         <div class="pv-track" role="list">
         <figure class="pv-card">
           <div class="pv-media">
-            <video muted loop playsinline preload="none" poster="assets/video/proof-01.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: логістика ворога">
-              <source data-src="assets/video/proof-01.mp4" type="video/mp4">
+            <video muted loop playsinline preload="none" poster="{{ root }}assets/video/proof-01.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: логістика ворога">
+              <source data-src="{{ root }}assets/video/proof-01.mp4" type="video/mp4">
             </video>
             <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
             <span class="pv-tag">Логістика ворога</span>
@@ -728,8 +70,8 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
         </figure>
         <figure class="pv-card">
           <div class="pv-media">
-            <video muted loop playsinline preload="none" poster="assets/video/proof-02.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: техніка в укритті">
-              <source data-src="assets/video/proof-02.mp4" type="video/mp4">
+            <video muted loop playsinline preload="none" poster="{{ root }}assets/video/proof-02.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: техніка в укритті">
+              <source data-src="{{ root }}assets/video/proof-02.mp4" type="video/mp4">
             </video>
             <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
             <span class="pv-tag">Техніка в укритті</span>
@@ -737,8 +79,8 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
         </figure>
         <figure class="pv-card">
           <div class="pv-media">
-            <video muted loop playsinline preload="none" poster="assets/video/proof-03.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: бронетехніка">
-              <source data-src="assets/video/proof-03.mp4" type="video/mp4">
+            <video muted loop playsinline preload="none" poster="{{ root }}assets/video/proof-03.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: бронетехніка">
+              <source data-src="{{ root }}assets/video/proof-03.mp4" type="video/mp4">
             </video>
             <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
             <span class="pv-tag">Бронетехніка</span>
@@ -746,8 +88,8 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
         </figure>
         <figure class="pv-card">
           <div class="pv-media">
-            <video muted loop playsinline preload="none" poster="assets/video/proof-04.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: укриття">
-              <source data-src="assets/video/proof-04.mp4" type="video/mp4">
+            <video muted loop playsinline preload="none" poster="{{ root }}assets/video/proof-04.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: укриття">
+              <source data-src="{{ root }}assets/video/proof-04.mp4" type="video/mp4">
             </video>
             <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
             <span class="pv-tag">Укриття</span>
@@ -755,8 +97,8 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
         </figure>
         <figure class="pv-card">
           <div class="pv-media">
-            <video muted loop playsinline preload="none" poster="assets/video/proof-05.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: бліндаж">
-              <source data-src="assets/video/proof-05.mp4" type="video/mp4">
+            <video muted loop playsinline preload="none" poster="{{ root }}assets/video/proof-05.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: бліндаж">
+              <source data-src="{{ root }}assets/video/proof-05.mp4" type="video/mp4">
             </video>
             <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
             <span class="pv-tag">Бліндаж</span>
@@ -764,8 +106,8 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
         </figure>
         <figure class="pv-card">
           <div class="pv-media">
-            <video muted loop playsinline preload="none" poster="assets/video/proof-06.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: засоби зв'язку">
-              <source data-src="assets/video/proof-06.mp4" type="video/mp4">
+            <video muted loop playsinline preload="none" poster="{{ root }}assets/video/proof-06.jpg" width="720" height="1280" aria-label="Бойове застосування серії «Жнець»: засоби зв'язку">
+              <source data-src="{{ root }}assets/video/proof-06.mp4" type="video/mp4">
             </video>
             <button class="pv-play" type="button" aria-label="Відтворити"><i data-lucide="play"></i></button>
             <span class="pv-tag">Засоби зв'язку</span>
@@ -792,11 +134,11 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
       <div class="cmp" data-reveal><table class="cmp-t">
 <thead><tr><th scope="col">Модель</th><th scope="col">Призначення</th><th scope="col">Дальність</th><th scope="col">У повітрі</th><th scope="col">Навантаження</th><th scope="col">Зв'язок і керування</th><th scope="col"><span class="cmp-sr">Сторінка моделі</span></th></tr></thead>
 <tbody>
-<tr><th scope="row"><a class="cmp-m" href="zhnets-10.html"><img src="assets/img/zh10.webp" alt="" width="64" height="64" loading="lazy"><span>Жнець 10 Ascent</span></a></th><td>Ударний FPV · 10″</td><td class="cmp-num">до 50 км</td><td class="cmp-num">до 40 хв</td><td>БЧ 700 г або 1 кг</td><td>Walksnail Ascent GT PRO</td><td class="cmp-go"><a href="zhnets-10.html" aria-label="Жнець 10 Ascent: детальніше"><i data-lucide="arrow-right"></i></a></td></tr>
-<tr><th scope="row"><a class="cmp-m" href="zhnets-15.html"><img src="assets/img/zh15.webp" alt="" width="64" height="64" loading="lazy"><span>Жнець 15 Ascent</span></a></th><td>Ударний FPV · 15″</td><td class="cmp-num">до 30 км з 5 кг<br>40–50 км з 3 кг</td><td class="cmp-num">до 40 хв</td><td>до 5 кг</td><td>Walksnail Ascent GT PRO</td><td class="cmp-go"><a href="zhnets-15.html" aria-label="Жнець 15 Ascent: детальніше"><i data-lucide="arrow-right"></i></a></td></tr>
-<tr><th scope="row"><a class="cmp-m" href="zhnets-21-sk.html"><img src="assets/img/zh21sk.webp" alt="" width="64" height="64" loading="lazy"><span>Жнець 21 SK</span></a></th><td>Ударна платформа · 21″</td><td class="cmp-num">до 75 км</td><td class="cmp-num">до 65 хв</td><td>1,5–2 кг</td><td>Starlink Mini</td><td class="cmp-go"><a href="zhnets-21-sk.html" aria-label="Жнець 21 SK: детальніше"><i data-lucide="arrow-right"></i></a></td></tr>
-<tr><th scope="row"><a class="cmp-m" href="zhnets-recon.html"><img src="assets/img/zhrecon.webp" alt="" width="64" height="64" loading="lazy"><span>Розвідувальний «Жнець»</span></a></th><td>Розвідка · 21″</td><td class="cmp-num">до 75 км</td><td class="cmp-num">до 65 хв</td><td>камера View PRO A10 pro</td><td>Starlink</td><td class="cmp-go"><a href="zhnets-recon.html" aria-label="Розвідувальний «Жнець»: детальніше"><i data-lucide="arrow-right"></i></a></td></tr>
-<tr><th scope="row"><a class="cmp-m" href="zhnets-21-relay.html"><img src="assets/img/wireframe.webp" alt="" class="wire" width="64" height="64" loading="lazy"><span>Ретранслятор «Жнець 21»</span></a></th><td>Ретранслятор · 21″</td><td class="cmp-num">подовжує зв'язок серії</td><td class="cmp-num">—</td><td>антена HORN 300R</td><td>Walksnail Avatar VRX</td><td class="cmp-go"><a href="zhnets-21-relay.html" aria-label="Ретранслятор «Жнець 21»: детальніше"><i data-lucide="arrow-right"></i></a></td></tr>
+<tr><th scope="row"><a class="cmp-m" href="{{ home }}zhnets-10.html"><img src="{{ root }}assets/img/zh10.webp" alt="" width="64" height="64" loading="lazy"><span>Жнець 10 Ascent</span></a></th><td>Ударний FPV · 10″</td><td class="cmp-num">до 50 км</td><td class="cmp-num">до 40 хв</td><td>БЧ 700 г або 1 кг</td><td>Walksnail Ascent GT PRO</td><td class="cmp-go"><a href="{{ home }}zhnets-10.html" aria-label="Жнець 10 Ascent: детальніше"><i data-lucide="arrow-right"></i></a></td></tr>
+<tr><th scope="row"><a class="cmp-m" href="{{ home }}zhnets-15.html"><img src="{{ root }}assets/img/zh15.webp" alt="" width="64" height="64" loading="lazy"><span>Жнець 15 Ascent</span></a></th><td>Ударний FPV · 15″</td><td class="cmp-num">до 30 км з 5 кг<br>40–50 км з 3 кг</td><td class="cmp-num">до 40 хв</td><td>до 5 кг</td><td>Walksnail Ascent GT PRO</td><td class="cmp-go"><a href="{{ home }}zhnets-15.html" aria-label="Жнець 15 Ascent: детальніше"><i data-lucide="arrow-right"></i></a></td></tr>
+<tr><th scope="row"><a class="cmp-m" href="{{ home }}zhnets-21-sk.html"><img src="{{ root }}assets/img/zh21sk.webp" alt="" width="64" height="64" loading="lazy"><span>Жнець 21 SK</span></a></th><td>Ударна платформа · 21″</td><td class="cmp-num">до 75 км</td><td class="cmp-num">до 65 хв</td><td>1,5–2 кг</td><td>Starlink Mini</td><td class="cmp-go"><a href="{{ home }}zhnets-21-sk.html" aria-label="Жнець 21 SK: детальніше"><i data-lucide="arrow-right"></i></a></td></tr>
+<tr><th scope="row"><a class="cmp-m" href="{{ home }}zhnets-recon.html"><img src="{{ root }}assets/img/zhrecon.webp" alt="" width="64" height="64" loading="lazy"><span>Розвідувальний «Жнець»</span></a></th><td>Розвідка · 21″</td><td class="cmp-num">до 75 км</td><td class="cmp-num">до 65 хв</td><td>камера View PRO A10 pro</td><td>Starlink</td><td class="cmp-go"><a href="{{ home }}zhnets-recon.html" aria-label="Розвідувальний «Жнець»: детальніше"><i data-lucide="arrow-right"></i></a></td></tr>
+<tr><th scope="row"><a class="cmp-m" href="{{ home }}zhnets-21-relay.html"><img src="{{ root }}assets/img/wireframe.webp" alt="" class="wire" width="64" height="64" loading="lazy"><span>Ретранслятор «Жнець 21»</span></a></th><td>Ретранслятор · 21″</td><td class="cmp-num">подовжує зв'язок серії</td><td class="cmp-num">—</td><td>антена HORN 300R</td><td>Walksnail Avatar VRX</td><td class="cmp-go"><a href="{{ home }}zhnets-21-relay.html" aria-label="Ретранслятор «Жнець 21»: детальніше"><i data-lucide="arrow-right"></i></a></td></tr>
 </tbody></table></div>
     </div>
   </section>
@@ -806,7 +148,7 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
     <div class="wrap">
       <div class="about-grid">
         <figure class="about-photo" data-reveal>
-          <img src="assets/img/story-2023.webp?v=2" alt="Радомир Тютюнник з батьком Олександром, офіцером Повітряних сил ЗСУ" loading="lazy">
+          <img src="{{ root }}assets/img/story-2023.webp?v=2" alt="Радомир Тютюнник з батьком Олександром, офіцером Повітряних сил ЗСУ" loading="lazy">
           <figcaption>Радомир з батьком Олександром Тютюнником, офіцером Повітряних сил ЗСУ</figcaption>
         </figure>
         <div class="about-text">
@@ -816,7 +158,7 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
             <p>«Сучасна війна змінюється щомісяця: дрони, РЕБ, антидронова боротьба. Великі компанії роками ведуть технологію до фронту. У мене не було років. Треба було допомогти батькові вже зараз»</p>
             <footer><b>Радомир Тютюнник</b><span class="label">Директор Flying Birds Tech · розробник FPV-дронів</span></footer>
           </blockquote>
-          <a class="text-link about-more" href="about.html" data-reveal>Більше про нас <i data-lucide="arrow-right"></i></a>
+          <a class="text-link about-more" href="{{ home }}about.html" data-reveal>Більше про нас <i data-lucide="arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -832,7 +174,7 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
         </div>
         <div>
           <p class="lead">Демонстрація, навчання пілотів і пряма підтримка 24/7. Усі деталі — на окремій сторінці супроводу.</p>
-          <a class="text-link" href="support.html" style="margin-top:14px">Як ми супроводжуємо підрозділи <i data-lucide="arrow-right"></i></a>
+          <a class="text-link" href="{{ home }}support.html" style="margin-top:14px">Як ми супроводжуємо підрозділи <i data-lucide="arrow-right"></i></a>
         </div>
       </div>
       <ol class="stages" role="list">
@@ -845,7 +187,7 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
 
   <!-- Action -->
   <section class="chapter cta" id="contact" aria-labelledby="cta-title">
-    <img class="cta-wire" src="assets/img/wireframe.webp" alt="" loading="lazy">
+    <img class="cta-wire" src="{{ root }}assets/img/wireframe.webp" alt="" loading="lazy">
     <div class="wrap">
       <h2 class="display" id="cta-title" data-reveal>Замовте «Жнець» для свого підрозділу</h2>
       <div class="cta-row">
@@ -868,153 +210,14 @@ html.hdr-sc .topbar{border-bottom-width:0;visibility:hidden;pointer-events:none}
     </div>
   </section>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="#top" aria-label="Flying Birds Tech"><img class="brand-full brand-b" src="assets/img/fbt-logo-b-on-dark.svg" alt="" width="100" height="40"><img class="brand-mark" src="assets/img/logo-mark.png" alt="" width="32" height="33"></a>
-        <p class="label" style="margin:16px 0 0">Ефективні технологічні рішення для Сил оборони України</p>
-        <ul class="soc" aria-label="Соцмережі">
-          <li><a href="https://www.instagram.com/flyingbirds.tech/" target="_blank" rel="noopener" aria-label="Instagram Flying Birds Tech"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg></a></li>
-          <li><a href="https://www.tiktok.com/@flyingbirds.tech" target="_blank" rel="noopener" aria-label="TikTok Flying Birds Tech"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.6 3h2.6a5.2 5.2 0 0 0 4.6 4.5v2.7a7.8 7.8 0 0 1-4.6-1.6v6.2a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v2.8a3.1 3.1 0 1 0 2.4 3V3Z"/></svg></a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Лінійка</h4>
-        <ul>
-          <li><a href="zhnets-10.html">Жнець 10 Ascent</a></li>
-          <li><a href="zhnets-15.html">Жнець 15 Ascent</a></li>
-          <li><a href="zhnets-21-sk.html">Жнець 21 SK</a></li>
-          <li><a href="zhnets-recon.html">Розвідувальний «Жнець»</a></li>
-          <li><a href="zhnets-21-relay.html">Ретранслятор «Жнець 21»</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Компанія</h4>
-        <ul>
-          <li><a href="about.html">Про нас</a></li>
-          <li><a href="support.html">Підтримка</a></li>
-          <li><a href="#contact">Контакти</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-legal">
-      <span>ТОВ «ФЛАЇНГ БЬОРДС ТЕК»</span>
-      <span class="foot-docs"><a href="privacy.html">Політика конфіденційності</a><a href="terms.html">Умови використання сайту</a></span>
-      <span>© 2026</span>
-    </div>
-  </div>
-</footer>
+{% endblock %}
+{% block scripts %}
 
 
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script>
-(function(){
-  if (window.lucide) lucide.createIcons({attrs:{'stroke-width':1.5,'stroke-linecap':'square','stroke-linejoin':'miter'}});
-
-  /* Mobile menu */
-  var menuBtn=document.querySelector('.menu-btn'), mnav=document.getElementById('mobile-nav');
-  function toggleMenu(open){
-    if(!mnav||!menuBtn)return;
-    var o=typeof open==='boolean'?open:!mnav.classList.contains('open');
-    mnav.classList.toggle('open',o);
-    menuBtn.setAttribute('aria-expanded',o?'true':'false');
-    menuBtn.setAttribute('aria-label',o?'Закрити меню':'Меню');
-    document.body.style.overflow=o?'hidden':'';
-  }
-  if(menuBtn&&mnav){
-    menuBtn.addEventListener('click',function(e){e.stopPropagation();toggleMenu();});
-    mnav.addEventListener('click',function(e){if(e.target.closest('a'))toggleMenu(false);});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mnav.classList.contains('open'))toggleMenu(false);});
-    document.addEventListener('click',function(e){if(mnav.classList.contains('open')&&!mnav.contains(e.target)&&!menuBtn.contains(e.target))toggleMenu(false);});
-  }
-
-  /* Accordion — the line */
-  var items=[].slice.call(document.querySelectorAll('.acc-item'));
-  function openItem(el){items.forEach(function(i){var on=i===el;i.classList.toggle('open',on);i.setAttribute('aria-expanded',on)})}
-  items.forEach(function(el){
-    el.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover) and (min-width:1081px)').matches)openItem(el)});
-    el.addEventListener('click',function(){openItem(el)});
-    el.addEventListener('focus',function(){openItem(el)});
-  });
-
-
-
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if(!window.gsap||!window.ScrollTrigger||reduce)return;
-  gsap.registerPlugin(ScrollTrigger);
-
-  /* Hero entrance — one load animation */
-  /* The card row scrolls sideways on phones: animate the cards, not the row, and drop the transform afterwards (iOS Safari leaves black patches otherwise) */
-  gsap.from('.hero [data-hero]:not(.hc-grid)',{yPercent:30,opacity:0,duration:.9,ease:'power3.out',stagger:.08,delay:.1,clearProps:'transform,opacity'});
-  gsap.from('.hc-grid .hc-tile',{y:24,opacity:0,duration:.8,ease:'power3.out',stagger:.06,delay:.35,clearProps:'transform,opacity'});
-
-  /* Section reveals */
-  gsap.utils.toArray('[data-reveal]').forEach(function(el){
-    gsap.from(el,{y:24,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%',once:true}});
-  });
-
-
-})();
-</script>
-<script id="pv-js">
-(function(){
-  var pv=document.querySelector('.pv'); if(!pv) return;
-  var track=pv.querySelector('.pv-track'), prog=pv.querySelector('.pv-progress'),
-      arrows=pv.querySelectorAll('.pv-arrow'), cards=[].slice.call(pv.querySelectorAll('.pv-card'));
-
-  function step(){ var c=cards[0]; return c?c.getBoundingClientRect().width+16:300; }
-  function sync(){
-    var max=track.scrollWidth-track.clientWidth;
-    var vis=Math.min(1,track.clientWidth/track.scrollWidth);
-    var p=max>1?track.scrollLeft/max:0;
-    prog.style.width=(vis*100)+'%';
-    prog.style.left=(p*(100-vis*100))+'%';
-    arrows[0].disabled=track.scrollLeft<4;
-    arrows[1].disabled=track.scrollLeft>max-4;
-  }
-  track.addEventListener('scroll',sync,{passive:true});
-  addEventListener('resize',sync); sync();
-  arrows.forEach(function(b){ b.addEventListener('click',function(){
-    track.scrollBy({left:+b.dataset.dir*step()*2,behavior:'smooth'});
-  });});
-
-  cards.forEach(function(card){
-    var v=card.querySelector('video'), play=card.querySelector('.pv-play');
-    function load(){ if(v.dataset.on) return; v.dataset.on='1';
-      card.classList.add('loading');
-      [].slice.call(v.querySelectorAll('source')).forEach(function(s){ if(s.dataset.src){ s.src=s.dataset.src; } });
-      v.load();
-      v.addEventListener('loadeddata',function(){ card.classList.remove('loading'); card.classList.add('ready'); },{once:true});
-      v.addEventListener('error',function(){ card.classList.remove('loading'); },{once:true}); }
-    play.addEventListener('click',function(){
-      load();
-      if(v.paused){ cards.forEach(function(o){ if(o!==card){ var ov=o.querySelector('video'); ov.pause(); o.classList.remove('playing'); } });
-        v.play().then(function(){ card.classList.add('playing'); }).catch(function(){});
-        play.setAttribute('aria-label','Пауза');
-      } else { v.pause(); card.classList.remove('playing'); play.setAttribute('aria-label','Відтворити'); }
-    });
-  });
-})();
-</script>
-<script id="topbar-js">
-(function(){
-  var r=document.documentElement;
-  function set(s){ r.classList.toggle('hdr-sc',s); }
-  var sp=document.createElement('span');
-  sp.setAttribute('aria-hidden','true');
-  sp.style.cssText='position:absolute;top:24px;left:0;width:1px;height:1px;pointer-events:none';
-  document.body.insertBefore(sp,document.body.firstChild);
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(e){ set(!e[0].isIntersecting); }).observe(sp);
-  } else {
-    addEventListener('scroll',function(){ set(scrollY>24); },{passive:true});
-  }
-})();
-</script>
-</body>
-</html>
+<script>{% include "partials/js/main-index.js" %}</script>
+<script id="pv-js">{% include "partials/js/pv.js" %}</script>
+<script id="topbar-js">{% include "partials/js/topbar.js" %}</script>
+{% endblock %}

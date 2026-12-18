@@ -1,0 +1,37 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="{{ home_href }}" aria-label="Flying Birds Tech"><img class="brand-full brand-b" src="{{ root }}assets/img/fbt-logo-b-on-dark.svg" alt="" width="100" height="40"><img class="brand-mark" src="{{ root }}assets/img/logo-mark.png" alt="" width="32" height="33"></a>
+        <p class="label" style="margin:16px 0 0">Ефективні технологічні рішення для Сил оборони України</p>
+        <ul class="soc" aria-label="Соцмережі">
+          <li><a href="https://www.instagram.com/flyingbirds.tech/" target="_blank" rel="noopener" aria-label="Instagram Flying Birds Tech"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@flyingbirds.tech" target="_blank" rel="noopener" aria-label="TikTok Flying Birds Tech"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.6 3h2.6a5.2 5.2 0 0 0 4.6 4.5v2.7a7.8 7.8 0 0 1-4.6-1.6v6.2a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v2.8a3.1 3.1 0 1 0 2.4 3V3Z"/></svg></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Лінійка</h4>
+        <ul>
+          <li><a href="{{ home }}zhnets-10.html">Жнець 10 Ascent</a></li>
+          <li><a href="{{ home }}zhnets-15.html">Жнець 15 Ascent</a></li>
+          <li><a href="{{ home }}zhnets-21-sk.html">Жнець 21 SK</a></li>
+          <li><a href="{{ home }}zhnets-recon.html">Розвідувальний «Жнець»</a></li>
+          <li><a href="{{ home }}zhnets-21-relay.html">Ретранслятор «Жнець 21»</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Компанія</h4>
+        <ul>
+          <li><a href="{{ home }}about.html">Про нас</a></li>
+          <li><a href="{{ home }}support.html"{% if slug == "support" %} aria-current="page"{% endif %}>Підтримка</a></li>
+          <li><a href="#contact">Контакти</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>ТОВ «ФЛАЇНГ БЬОРДС ТЕК»</span>
+      <span class="foot-docs"><a href="{{ home }}privacy.html">Політика конфіденційності</a><a href="{{ home }}terms.html">Умови використання сайту</a></span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>

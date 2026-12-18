@@ -1,0 +1,4 @@
+
+.foot-docs{display:flex;gap:24px;flex-wrap:wrap}
+.foot-docs a{color:var(--text-muted);transition:color var(--dur-fast) var(--ease)}
+.foot-docs a:hover{color:var(--phosphor)}

@@ -7,7 +7,11 @@ import build  # noqa: E402
 
 GOLDEN = os.path.join(HERE, "golden", "uk")
 # Явные, проверенные глазами выравнивания: (было в снимке, стало в сборке). Вид страницы не меняют.
-NORMALIZE = []
+NORMALIZE = [
+    ('/* обкладинка: коса в полі + зграя */', '/* cover: scythe in the field + flock */'),
+    ('/* сцени */', '/* scenes */'),
+    ('// лінії: найближчий сусід, один раз', '// lines: nearest neighbour, once'),
+]
 
 
 def read(path):
@@ -31,12 +35,15 @@ class BuildCase(unittest.TestCase):
 
 class TestGolden(BuildCase):
     def test_uk_matches_golden(self):
+        used = set()
         for slug in build.PAGES:
             want = read(os.path.join(GOLDEN, slug + ".html"))
             for old, new in NORMALIZE:
-                self.assertIn(old, want, "устаревшая запись NORMALIZE: %r" % old)
-                want = want.replace(old, new)
+                if old in want:
+                    used.add(old)
+                    want = want.replace(old, new)
             self.assertEqual(self.page(slug), want, slug)
+        self.assertEqual(used, {old for old, _ in NORMALIZE}, "устаревшие записи NORMALIZE")
 
 
 class TestChecks(unittest.TestCase):

@@ -1,0 +1,53 @@
+
+.drawing{overflow:clip;max-width:min(520px,calc(100vh - 360px));min-width:280px}
+.drawing-zoom{position:absolute;inset:0;transition:transform .7s var(--ease);transform-origin:50% 50%}
+.callout{width:36px;height:36px;border:1px solid var(--carbon-950);background:var(--carbon-950);color:var(--carbon-50);font:500 12px/1 var(--font-mono);cursor:pointer;padding:0;opacity:1;
+.callout::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+  transition:background-color var(--dur-base) var(--ease),color var(--dur-base) var(--ease),opacity var(--dur-base) var(--ease),transform var(--dur-base) var(--ease)}
+.callout::after{content:"";position:absolute;inset:-7px;border:1px solid var(--green-500);opacity:0;pointer-events:none}
+.callout:hover{background:var(--green-600);border-color:var(--green-600)}
+.callout:focus-visible{outline:2px solid var(--green-600);outline-offset:3px}
+.callout.dim{opacity:.55}
+.callout.on{background:var(--green-500);border-color:var(--green-500);color:var(--carbon-950);opacity:1}
+.callout.on::after{opacity:.9}
+@keyframes callout-ping{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.45)}}
+.pin-rail{list-style:none;margin:20px 0 0;padding:0;max-width:520px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.pin-rail button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:2px solid var(--border-subtle);
+  font:500 12px/1.3 var(--font-mono);color:var(--text-muted);transition:color var(--dur-base) var(--ease),border-color var(--dur-base) var(--ease)}
+.pin-rail button b{font:500 13px/1.3 var(--font-body);color:inherit}
+.pin-rail button:hover{color:var(--text-primary)}
+.pin-rail button:focus-visible{outline:2px solid var(--green-600);outline-offset:4px}
+.pin-rail button[aria-current="step"]{color:var(--text-primary);border-top-color:var(--green-500)}
+@media (min-width:861px){.step{min-height:40vh}}
+@media (max-width:860px){
+  .pin-grid{display:flex;flex-direction:column;gap:16px}
+  .pin-left{display:flex;flex-direction:column;align-items:center;width:100%}
+  .pin-left h2{font-size:clamp(1.75rem,5vw,2.25rem);text-align:center}
+  .drawing{width:100%;max-width:min(300px,78vw);aspect-ratio:1/1;margin:12px auto 0}
+  .drawing-zoom{transform:none!important}
+  .callout{width:36px;height:36px}
+  .pin-meta{width:100%;max-width:min(300px,78vw);justify-content:center;padding-top:10px}
+  /* Mobile Interactive Step Tabs */
+  .pin-rail{display:flex;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;margin:16px 0 0;padding:2px 0 6px;list-style:none}
+  .pin-rail::-webkit-scrollbar{display:none}
+  .pin-rail li{flex:1 0 auto}
+  .pin-rail button{display:inline-flex;flex-direction:row;align-items:center;gap:6px;padding:8px 12px;background:var(--surface-1);border:1px solid var(--border-subtle);border-top:1px solid var(--border-subtle);font:500 12px/1 var(--font-mono);color:var(--text-muted);white-space:nowrap}
+  .pin-rail button b{font:500 12px/1 var(--font-body)}
+  .pin-rail button[aria-current="step"]{background:var(--carbon-950);color:var(--phosphor);border-color:var(--carbon-950)}
+  /* Step Card */
+  .pin-right{width:100%;margin-top:0}
+  .step{display:none;min-height:auto;opacity:1;background:var(--surface-1);border:1px solid var(--border-subtle);padding:20px;border-radius:0}
+  .step.active{display:block;animation:step-in .25s var(--ease)}
+  @keyframes step-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .step-n{display:inline-block;font:500 12px/1 var(--font-mono);color:var(--phosphor);margin-bottom:8px}
+  .step h3{font-size:1.25rem;margin:0 0 10px}
+  .step p{font-size:14px;line-height:1.5;margin:0 0 16px;color:var(--text-secondary)}
+  .step .specs{margin:0}
+  /* Nav footer for step card */
+  .step-nav-m{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle)}
+  .step-nav-m button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:var(--surface-2);border:1px solid var(--border-subtle);font:500 12px/1 var(--font-mono);color:var(--text-primary)}
+  .step-nav-m button:disabled{opacity:.35;cursor:default}
+  .step-nav-m span{font:500 11px/1 var(--font-mono);color:var(--text-muted)}
+}
+@media (min-width:861px){.step-nav-m{display:none!important}}
+@media (prefers-reduced-motion:reduce){.callout.on::after{animation:none;opacity:.9}.drawing-zoom{transition:none}.step.active{animation:none}}
