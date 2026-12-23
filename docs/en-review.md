@@ -85,7 +85,7 @@
 `common.site_footer_label`
 
 - UA: Ефективні технологічні рішення для Сил оборони України
-- EN: Effective technology for Ukraine's Defence Forces
+- EN: Effective technology for Ukraine's Defense Forces
 
 `common.soc_aria_label`
 
@@ -551,7 +551,7 @@
 `index.description`
 
 - UA: Українські ударні та розвідувальні БпЛА «Жнець» для Сил оборони: від 10″ до 21″, дальність до 75 км. Ефективність, доведена в бою.
-- EN: Ukrainian Zhnets strike and reconnaissance UAVs for the Defence Forces: 10″ to 21″, range up to 75 km. Effectiveness proven in combat.
+- EN: Ukrainian Zhnets strike and reconnaissance UAVs for the Defense Forces: 10″ to 21″, range up to 75 km. Effectiveness proven in combat.
 
 `index.hero_display`
 
@@ -681,7 +681,7 @@
 `index.units_lead`
 
 - UA: Підрозділи Сил оборони, які вже використовують наші дрони.
-- EN: Defence Forces units already using our drones.
+- EN: Defense Forces units already using our drones.
 
 `index.units_unit`
 
@@ -721,7 +721,7 @@
 `index.units_unit_8`
 
 - UA: дронів передано в&nbsp;Сили оборони України
-- EN: drones delivered to&nbsp;Ukraine's Defence Forces
+- EN: drones delivered to&nbsp;Ukraine's Defense Forces
 
 `index.proof_display`
 
@@ -1103,7 +1103,7 @@
 `about.description`
 
 - UA: Flying Birds Tech — український виробник БпЛА «Жнець». Робимо ударні й розвідувальні дрони для Сил оборони, ефективність яких доведена в бою.
-- EN: Flying Birds Tech is a Ukrainian manufacturer of Zhnets UAVs. We build strike and reconnaissance drones for the Defence Forces, with effectiveness proven in combat.
+- EN: Flying Birds Tech is a Ukrainian manufacturer of Zhnets UAVs. We build strike and reconnaissance drones for the Defense Forces, with effectiveness proven in combat.
 
 `about.crumbs_aria_label`
 
@@ -1133,7 +1133,7 @@
 `about.a_hero_dt`
 
 - UA: дронів передано в&nbsp;Сили оборони України
-- EN: drones delivered to&nbsp;Ukraine's Defence Forces
+- EN: drones delivered to&nbsp;Ukraine's Defense Forces
 
 `about.a_hero_dt_2`
 
@@ -1278,7 +1278,7 @@
 `about.chapter_display_4`
 
 - UA: Наближати перемогу, надаючи Силам оборони якісні вироби для виконання бойових завдань
-- EN: To bring victory closer by giving the Defence Forces quality products for combat missions
+- EN: To bring victory closer by giving the Defense Forces quality products for combat missions
 
 `about.units_display`
 
@@ -1288,7 +1288,7 @@
 `about.units_lead`
 
 - UA: Підрозділи Сил оборони, які вже використовують наші дрони.
-- EN: Defence Forces units already using our drones.
+- EN: Defense Forces units already using our drones.
 
 `about.units_unit`
 
@@ -1328,7 +1328,7 @@
 `about.units_unit_8`
 
 - UA: дронів передано в&nbsp;Сили оборони України
-- EN: drones delivered to&nbsp;Ukraine's Defence Forces
+- EN: drones delivered to&nbsp;Ukraine's Defense Forces
 
 `about.contact_display`
 
@@ -1338,7 +1338,7 @@
 `about.contact_lead`
 
 - UA: Для підрозділів Сил оборони. Розкажіть про задачу — підберемо модель і підготуємо пропозицію.
-- EN: For Defence Forces units. Tell us about the mission — we will select a model and prepare a proposal.
+- EN: For Defense Forces units. Tell us about the mission — we will select a model and prepare a proposal.
 
 ## support
 
@@ -1495,7 +1495,7 @@
 `support.contact_lead`
 
 - UA: Для підрозділів Сил оборони. Опишіть задачу, дистанцію та потрібну кількість бортів.
-- EN: For Defence Forces units. Describe the mission, the range and the number of drones you need.
+- EN: For Defense Forces units. Describe the mission, the range and the number of drones you need.
 
 ## privacy
 
@@ -1547,7 +1547,7 @@
 `privacy.contact_lead`
 
 - UA: Для підрозділів Сил оборони. Розкажіть про задачу — підберемо модель і підготуємо пропозицію.
-- EN: For Defence Forces units. Tell us about the mission — we will select a model and prepare a proposal.
+- EN: For Defense Forces units. Tell us about the mission — we will select a model and prepare a proposal.
 
 ## terms
 
@@ -1599,7 +1599,7 @@
 `terms.contact_lead`
 
 - UA: Для підрозділів Сил оборони. Розкажіть про задачу — підберемо модель і підготуємо пропозицію.
-- EN: For Defence Forces units. Tell us about the mission — we will select a model and prepare a proposal.
+- EN: For Defense Forces units. Tell us about the mission — we will select a model and prepare a proposal.
 
 ## 404
 
@@ -1641,7 +1641,7 @@
 `404.contact_lead`
 
 - UA: Для підрозділів Сил оборони. Розкажіть про задачу — підберемо модель і підготуємо пропозицію.
-- EN: For Defence Forces units. Tell us about the mission — we will select a model and prepare a proposal.
+- EN: For Defense Forces units. Tell us about the mission — we will select a model and prepare a proposal.
 
 ## zhnets-10
 

@@ -74,9 +74,9 @@ MODELS = {'zhnets-10': {'stats': ['<b>50</b> {km}', '{up_to} <b>40</b> {min}', '
                   'mods': False,
                   'card': {'img': 'zhrecon.webp', 'wire': False, 'spec': '{range} {up_to} 75 {km} · {up_to} 65 {min}'}},
  'zhnets-21-relay': {'stats': ['<b>21</b>″', '<b>330</b> kv', '<b>39</b> Ah'],
-                     'img': 'wireframe.webp',
-                     'img_size': 900,
-                     'img_wire': True,
+                     'img': 'zhrelay.webp',
+                     'img_size': 1200,
+                     'img_wire': False,
                      'callouts': [],
                      'steps': [['Walksnail Avatar VRX', 'HORN 300R'],
                                ['HeavyLine F421, 21″', 'BrotherHobby 5215, 330kv', 'VTN 12S 70A'],
@@ -95,4 +95,4 @@ MODELS = {'zhnets-10': {'stats': ['<b>50</b> {km}', '{up_to} <b>40</b> {min}', '
                      'cover_img': 'sil-relay.webp',
                      'others': ['zhnets-10', 'zhnets-15', 'zhnets-21-sk', 'zhnets-recon'],
                      'mods': False,
-                     'card': {'img': 'wireframe.webp', 'wire': True, 'spec': 'HORN 300R · Walksnail Avatar VRX'}}}
+                     'card': {'img': 'zhrelay.webp', 'wire': False, 'spec': 'HORN 300R · Walksnail Avatar VRX'}}}

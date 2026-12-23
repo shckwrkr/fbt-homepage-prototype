@@ -18,7 +18,7 @@ T = {
         "mobile_nav_2": "Support",
         "mobile_nav_3": "Contact",
         "mobile_nav_4": "Get in touch",
-        "site_footer_label": "Effective technology for Ukraine's Defence Forces",
+        "site_footer_label": "Effective technology for Ukraine's Defense Forces",
         "soc_aria_label": "Social media",
         "site_footer_h4": "Line-up",
         "site_footer_li": "Zhnets 10 Ascent",
@@ -128,7 +128,7 @@ T = {
     },
     "index": {
         "title": "Flying Birds Tech — Zhnets UAVs",
-        "description": "Ukrainian Zhnets strike and reconnaissance UAVs for the Defence Forces: 10″ to 21″, range up to 75 km. Effectiveness proven in combat.",
+        "description": "Ukrainian Zhnets strike and reconnaissance UAVs for the Defense Forces: 10″ to 21″, range up to 75 km. Effectiveness proven in combat.",
         "hero_display": "Zhnets series",
         "hero_lead": "Drones for combat missions at&nbsp;ranges up to&nbsp;75&nbsp;km.",
         "hero_div": "In-house production · 24/7 support",
@@ -154,7 +154,7 @@ T = {
         "hero_hc_grid_b_5": "Relay",
         "hero_hc_foot_hc_spec_5": "75 km · HORN antenna",
         "units_display": "Who flies our birds",
-        "units_lead": "Defence Forces units already using our drones.",
+        "units_lead": "Defense Forces units already using our drones.",
         "units_unit": "72nd Separate Mechanised Brigade named after the Black Zaporozhians",
         "units_unit_2": "420th Separate Unmanned Systems Regiment ASTUR",
         "units_unit_3": "425th Separate Assault Regiment Skelia",
@@ -162,7 +162,7 @@ T = {
         "units_unit_5": "Materyk BTG",
         "units_unit_6": "16th Army Corps",
         "units_unit_7": "National Guard of Ukraine",
-        "units_unit_8": "drones delivered to&nbsp;Ukraine's Defence Forces",
+        "units_unit_8": "drones delivered to&nbsp;Ukraine's Defense Forces",
         "proof_display": "Effectiveness proven in combat",
         "video_aria_label": "Combat use of the Zhnets series: enemy logistics",
         "pv_play_aria_label": "Play",
@@ -240,13 +240,13 @@ T = {
     },
     "about": {
         "title": "About — Flying Birds Tech",
-        "description": "Flying Birds Tech is a Ukrainian manufacturer of Zhnets UAVs. We build strike and reconnaissance drones for the Defence Forces, with effectiveness proven in combat.",
+        "description": "Flying Birds Tech is a Ukrainian manufacturer of Zhnets UAVs. We build strike and reconnaissance drones for the Defense Forces, with effectiveness proven in combat.",
         "crumbs_aria_label": "Breadcrumb",
         "crumbs_a": "Home",
         "crumbs_span": "About",
         "a_hero_display": "From drones for his father to in-house production",
         "a_hero_lead": "Flying Birds Tech makes Zhnets strike and reconnaissance drones. We started as volunteers and now build a series for long-range missions.",
-        "a_hero_dt": "drones delivered to&nbsp;Ukraine's Defence Forces",
+        "a_hero_dt": "drones delivered to&nbsp;Ukraine's Defense Forces",
         "a_hero_dt_2": "drones a month in production now",
         "a_hero_dt_3": "people in the R&amp;D and production team",
         "a_hero_dt_4": "mission range of the Zhnets series",
@@ -275,9 +275,9 @@ T = {
         "chapter_li_5": "24 Kanal",
         "chapter_h3_5": "Schoolboy builds drones for the military — how many he has made so far",
         "chapter_wrap": "Mission",
-        "chapter_display_4": "To bring victory closer by giving the Defence Forces quality products for combat missions",
+        "chapter_display_4": "To bring victory closer by giving the Defense Forces quality products for combat missions",
         "units_display": "Who flies our birds",
-        "units_lead": "Defence Forces units already using our drones.",
+        "units_lead": "Defense Forces units already using our drones.",
         "units_unit": "72nd Separate Mechanised Brigade named after the Black Zaporozhians",
         "units_unit_2": "420th Separate Unmanned Systems Regiment ASTUR",
         "units_unit_3": "425th Separate Assault Regiment Skelia",
@@ -285,9 +285,9 @@ T = {
         "units_unit_5": "Materyk BTG",
         "units_unit_6": "16th Army Corps",
         "units_unit_7": "National Guard of Ukraine",
-        "units_unit_8": "drones delivered to&nbsp;Ukraine's Defence Forces",
+        "units_unit_8": "drones delivered to&nbsp;Ukraine's Defense Forces",
         "contact_display": "Let's work together",
-        "contact_lead": "For Defence Forces units. Tell us about the mission — we will select a model and prepare a proposal."
+        "contact_lead": "For Defense Forces units. Tell us about the mission — we will select a model and prepare a proposal."
     },
     "support": {
         "title": "Support — Flying Birds Tech",
@@ -320,7 +320,7 @@ T = {
         "chapter_li_label": "Phone",
         "chapter_li_label_2": "Email",
         "contact_display": "Supply and training request",
-        "contact_lead": "For Defence Forces units. Describe the mission, the range and the number of drones you need."
+        "contact_lead": "For Defense Forces units. Describe the mission, the range and the number of drones you need."
     },
     "privacy": {
         "title": "Privacy Policy — Flying Birds Tech",
@@ -332,7 +332,7 @@ T = {
         "a_hero_label": "Updated 18 December 2026",
         "chapter_aria_label": "Document text",
         "contact_display": "Let's work together",
-        "contact_lead": "For Defence Forces units. Tell us about the mission — we will select a model and prepare a proposal."
+        "contact_lead": "For Defense Forces units. Tell us about the mission — we will select a model and prepare a proposal."
     },
     "terms": {
         "title": "Terms of Use — Flying Birds Tech",
@@ -344,7 +344,7 @@ T = {
         "a_hero_label": "Updated 3 December 2026",
         "chapter_aria_label": "Document text",
         "contact_display": "Let's work together",
-        "contact_lead": "For Defence Forces units. Tell us about the mission — we will select a model and prepare a proposal."
+        "contact_lead": "For Defense Forces units. Tell us about the mission — we will select a model and prepare a proposal."
     },
     "404": {
         "title": "Page not found — Flying Birds Tech",
@@ -354,7 +354,7 @@ T = {
         "a_hero_nf_links_btn": "Go to home page",
         "a_hero_nf_links": "Zhnets line-up",
         "contact_display": "Let's work together",
-        "contact_lead": "For Defence Forces units. Tell us about the mission — we will select a model and prepare a proposal."
+        "contact_lead": "For Defense Forces units. Tell us about the mission — we will select a model and prepare a proposal."
     },
     "zhnets-10": {
         "title": "Zhnets 10 Ascent — Flying Birds Tech",
@@ -688,7 +688,7 @@ T = {
             "Stabilisation",
             "Battery"
         ],
-        "draw_alt": "Zhnets 21 Relay, diagram",
+        "draw_alt": "Zhnets 21 Relay, front view",
         "contact_lead": "Call or write — we will confirm quantity and lead times and send a commercial proposal and product sheet."
     }
 }

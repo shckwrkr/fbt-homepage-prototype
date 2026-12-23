@@ -811,7 +811,7 @@ T = {
 | Жнець | Zhnets |
 | Розвідувальний «Жнець» | Zhnets Recon |
 | Ретранслятор «Жнець 21» | Zhnets 21 Relay |
-| Сили оборони | Ukraine's Defence Forces |
+| Сили оборони | Ukraine's Defense Forces |
 | БпЛА | UAV |
 | Ударний FPV | Strike FPV |
 | Розвідка | Reconnaissance |
